@@ -143,10 +143,107 @@
  .drawer{width:100%;height:100%;height:100dvh;padding:calc(14px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));border-radius:0;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}.drawer .close{position:sticky;top:0;float:right;z-index:3;min-width:44px;min-height:44px;right:auto;display:grid;place-items:center;margin-bottom:4px}.drawer .profile-head{clear:both;gap:12px;margin-top:0}.drawer .profile-large{width:76px;height:76px}.drawer .profile-text h2{font-size:26px;margin-right:0;line-height:1.15}.drawer .profile-text .kinship-profile{font-size:14px}.drawer .refs{display:grid;grid-template-columns:1fr;gap:7px}.drawer .ref{min-height:44px;display:flex;align-items:center;font-size:13px;overflow-wrap:anywhere}.drawer .photos{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:0 0 8px;gap:10px;scroll-snap-type:x proximity}.drawer .photos button{flex:0 0 165px;width:165px;height:132px;overflow:hidden;scroll-snap-align:start}.drawer .photos .photo-frame{max-width:100%}.drawer .rels button{font-size:13px;line-height:1.25}.lightbox{padding:calc(13px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));overflow-y:auto}.lightbox-inner{max-height:100%;width:100%}.lightbox .imagewell{height:min(62dvh,520px)}.lightbox .arrows button{min-height:44px;min-width:64px}.lightbox h3{font-size:20px}.lightbox p{font-size:13px;line-height:1.35}footer{padding:17px 15px;font-size:10px;line-height:1.4}
 }
 @media(max-width:365px){.wrap{padding:0 9px}.hero{margin:0 -9px;padding-left:13px;padding-right:13px}.mobile-person{padding:8px 7px;min-height:140px}.mobile-person-name{font-size:15px}.mobile-kin{font-size:10px}.mobile-generation{padding-left:17px}.mobile-ancestor-grid{gap:6px}.tab{font-size:11px}.list-person{padding:8px}}
+
+/* Archive atlas */
+body{background:#f5f2e9;color:#183a34}
+.nav{background:#fbfaf4f5}
+.seal{background:#163e38;border-color:#264d46;box-shadow:inset 0 0 0 3px #18352e,inset 0 0 0 4px #d4bd87}
+.seal svg{stroke:#f2d89e}
+.hero{padding-block:23px 20px;align-items:center}
+.hero h1{font-size:clamp(38px,4vw,60px);margin:5px 0;letter-spacing:-.043em}
+.hero p{font-size:14px}
+.stat b{font-size:35px;font-variant-numeric:lining-nums}
+.panel{box-shadow:0 12px 40px #183a3415}
+.toolbar{padding:10px 15px;position:relative;z-index:6}
+.searchwrap input{padding-left:39px;border-radius:22px;background:#f8f6ef}
+.searchwrap:before{content:'';position:absolute;left:15px;width:11px;height:11px;border:1.75px solid #596f66;border-radius:50%;pointer-events:none;transform:translateY(-2px)}
+.searchwrap:after{content:'';position:absolute;left:26px;width:7px;height:2px;background:#596f66;transform:translateY(5px) rotate(45deg);pointer-events:none}
+.searchres{top:calc(100% + 6px);box-shadow:0 15px 40px #07271f33}
+.view-switch{background:#eeede5;border:0;border-radius:22px}
+.view-switch button,.toolbar .tool{border-radius:20px;min-height:37px;font-size:13px}
+#archive[aria-pressed=true]{background:#28544b;color:#fff}
+#tree [hidden],#diagram-help{display:none!important}
+.viewport{height:clamp(520px,calc(100dvh - 315px),880px);isolation:isolate;background:radial-gradient(ellipse at 42% 34%,#27524e,transparent 71%),linear-gradient(112deg,#0d2529,#123531 70%,#10292b);--gilt:#eccd94}
+#rig{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+#stage{transition:none;pointer-events:auto}
+#terrain{position:absolute;inset:-85px;pointer-events:none;background-image:radial-gradient(#d5f3d529 1px, transparent 1px);background-size:27px 27px;will-change:transform}
+#terrain svg{width:100%;height:100%;opacity:.18}
+#vp:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 68px #06151859;z-index:1}
+#stage .person{animation:none;box-shadow:0 2px 0 #b6a987,0 6px 6px #001c1a40,0 16px 27px #031b1940,inset 0 0 0 3px #fff4;transition:transform .28s,box-shadow .3s,opacity .2s;background:linear-gradient(136deg,#fffefa,#f6f1e4);border-color:#e0d9c9}
+#stage .person.kirill{background:linear-gradient(125deg,#2c594a,#112f2b);border-color:var(--gilt)}
+#stage .person.focus,#stage .person:focus-visible{outline:3px solid #ffd998;outline-offset:4px;box-shadow:0 0 36px #fed29052,0 20px 34px #041e1e85}
+#stage .person.focus{transform:translateY(-3px)}
+#stage .mini:not(.initial-mini){border-radius:50%;box-shadow:0 0 0 2px #fffbf2,0 2px 5px #1c311d40}
+#stage .group{background:linear-gradient(120deg,#d9e7d714,#abcbb611);border:1.6px solid #bfcdbe75;box-shadow:none}
+#stage .caption{color:#ebdfbe}
+#stage .stage-label{text-shadow:0 2px 5px #0e2423;color:#f3dfb7!important}
+#stage .stage-label:before{box-shadow:0 0 12px #fff1b7}
+#stage .line-label{background:#173830;color:#ffe1ad!important;border-color:#caad775e}
+#edges{--ink:#ffdda5;--green:#99ceac;--blue:#8ebdd9;--paternal:#dab2e5;--gold:#edc27e}
+#edges path{filter:none;opacity:.94}
+#stage .group-photo{box-shadow:0 8px 18px #011b1b66}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+#vp.depth:not(.drag) .person:hover{transform:perspective(620px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(27px);box-shadow:0 4px 0 #c9b58e,0 21px 34px #0013118a;z-index:9}
+#vp.depth .group-photo:hover{transform:perspective(620px) rotateY(-7deg) translateZ(25px)}
+}
+.atlas-ui{position:absolute;z-index:4;display:flex;align-items:center;gap:3px;border:1px solid #b5caba42;background:#102d2cf2;padding:4px;box-shadow:0 7px 22px #041a1e47;border-radius:26px;color:#faf4e5;cursor:default}
+.atlas-ui button{color:inherit;border:0;background:none;font:600 13px system-ui;min-width:36px;height:36px;padding:0 13px;border-radius:24px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
+.atlas-ui button:hover{background:#ffffff1a}
+.atlas-ui button:is([aria-pressed=true],.current){background:#efdaae;color:#14302c}
+.atlas-ui button:focus-visible{outline:2px solid #f4cd83;outline-offset:-2px}
+.atlas-ui svg{width:18px;height:18px;flex-shrink:0}
+#places{left:16px;top:15px;max-width:calc(100% - 165px);overflow:auto;scrollbar-width:none;touch-action:pan-x}
+#options{right:16px;top:15px}
+#expandMap,#plus,#minus,#returnMap{padding:0 8px}
+#returnMap:disabled{opacity:.42;cursor:default}
+#diagram-controls{left:16px;bottom:15px;flex-wrap:nowrap}
+#diagram-controls #zoom{color:#e1e9dc;font-variant-numeric:tabular-nums}
+#diagram-controls :is(#plus,#minus){font-size:20px;font-weight:400}
+#fit{border-left:1px solid #ffffff25}
+#mapKey{right:16px;bottom:15px;border-radius:13px;cursor:crosshair;width:166px;height:80px;padding:6px;touch-action:none}
+#mapKey svg{width:100%;height:100%}
+#mapKey rect{pointer-events:none}
+#tree.expanded .panel{position:fixed;inset:0;z-index:35;border:0;margin:0;background:#112e2b;display:flex;flex-direction:column;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#tree.expanded .toolbar{background:#fcfaf1;border-radius:0;margin:0}
+#tree.expanded .legend,#tree.expanded .view-switch{display:none}
+#tree.expanded #vp{margin:0;flex:1;min-height:0;max-height:none;border-radius:0}
+html:has(#tree.expanded){overflow:hidden}
+#overlay{background:#071d2040;backdrop-filter:none}
+.drawer{box-shadow:-14px 0 54px #00181245}
+#onMap{background:#19423b;color:white;border:0;padding:11px 18px;border-radius:32px;font-size:14px;font-weight:600;margin:12px 0}
+#onMap:hover{background:#2f5c50}
+@media(min-width:701px){.hero{align-items:center;flex-direction:row}.navrow{height:59px}.hero p{max-width:610px}.hero .stats{gap:20px}}
+@media(max-width:900px){.toolbar{gap:7px}.stats{gap:9px}.stat{padding-left:10px}.hero p{font-size:12px}.toolbar .searchwrap input{width:220px}}
+@media(max-width:700px){
+ .hero{align-items:flex-start;padding:15px 16px;background:linear-gradient(129deg,#0c302f,#21504b)}
+ .hero h1{font-size:clamp(28px,8.4vw,37px)}
+ .stat b{font-size:23px}.toolbar{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:8px}
+ .toolbar .searchwrap input{width:100%;height:43px;min-width:0;padding-left:36px}
+ .searchwrap{grid-row:1;grid-column:1/-1;min-width:0}
+ .view-switch{grid-row:2;grid-column:1/-1}
+ .toolbar:has(#archive:not(.mobile-hidden)) .searchwrap{grid-column:1}
+ .toolbar .actions{grid-row:1;grid-column:2}
+ #archive{font-size:12px;padding:7px 11px}
+ .toolbar .searchres{width:calc(100vw - 46px)}
+ #vp{height:68dvh;min-height:410px;border-radius:18px}
+ #places{top:9px;left:9px;max-width:calc(100% - 18px)}
+ .atlas-ui button{padding:0 10px;font-size:12px;min-width:36px;height:38px}
+ #options{right:8px;top:auto;bottom:10px}
+ #diagram-controls{left:8px;bottom:10px;gap:0}
+ #diagram-controls :is(#plus,#minus){min-width:33px;padding:0}
+ #diagram-controls #zoom{min-width:34px;font-size:11px}
+ #fit{padding:0 8px}
+ #mapKey{display:none}
+ #tree.expanded .toolbar{display:grid}
+}
+@media(max-width:410px){#options button{padding:0 6px;min-width:30px}#options svg{width:16px}#depth svg{display:none}#options{gap:0}#fit{font-size:11px}}
+@media(max-width:350px){#diagram-controls #zoom{display:none}}
+@media(prefers-reduced-motion:reduce){#depth{display:none}}
+
 </style></head><body>
 <div class="nav"><div class="wrap navrow"><div class="brand"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10M12 16l-7-5M12 14l7-6M5 11V5M19 8V3M12 10V3"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="3" r="2"/><circle cx="12" cy="3" r="2"/></svg></div><span>Семейный архив</span></div><div class="tabs"><button class="tab active" data-tab="tree"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg><span>Древо</span></button><button class="tab" data-tab="summary"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Хроника</span></button><button class="tab" data-tab="gallery"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>Фото и документы</span></button></div></div></div>
-<main class="wrap"><header class="hero"><div><div class="eyebrow">1 января 2027 · исследование продолжается</div><h1>История нашей семьи</h1><p>Булгаковы, Кривошеины, Логиновы, Мишины и Марковы. Воспоминания, семейные фотографии и архивные документы. Материнская и отцовская ветви Кирилла. Подписи показывают степень родства с Кириллом.</p></div><div class="stats"><div class="stat"><b>7</b><span>поколений*</span></div><div class="stat"><b>47</b><span>человека</span></div><div class="stat"><b>45</b><span>фото и документа</span></div></div></header>
-<section class="section active" id="tree"><div class="panel"><div class="toolbar"><div class="searchwrap"><input id="search" placeholder="Имя или степень родства…" autocomplete="off" aria-label="Поиск родственника"><div class="searchres" id="searchres" hidden></div></div><div class="view-switch" aria-label="Вид древа"><button type="button" id="mobile-line-mode" class="mobile-only">Линия</button><button type="button" id="list-mode"><span class="desktop-label">Поколения</span><span class="mobile-label">Все люди</span></button><button type="button" id="diagram-mode" class="active">Схема</button></div><div class="actions"><div class="diagram-controls" id="diagram-controls"><button class="tool" id="minus" aria-label="Уменьшить">−</button><span class="zoomnum" id="zoom">100%</span><button class="tool" id="plus" aria-label="Увеличить">+</button><button class="tool" id="fit">Всё древо</button></div><button class="tool" id="archive">Только архивные находки</button></div></div><div class="mobile-line" id="mobile-line" hidden><div class="mobile-line-head"><div><div class="eyebrow">По поколениям</div><h2>Прямая семейная линия</h2><p>От Кирилла к старшим поколениям. Нажми на карточку, чтобы открыть историю и источники.</p></div></div><div id="mobile-ancestors"></div><button class="all-people-action" id="mobile-all-action">Посмотреть всех родственников <span>→</span></button></div><div class="people-list" id="people-list" hidden><div class="list-intro"><p>Подписи показывают, кем каждый приходится Кириллу по семейной линии. Нажми на карточку, чтобы открыть историю и документы.</p><button class="tool" id="expand-all">Раскрыть всё</button></div><div class="mobile-filters mobile-only" aria-label="Фильтр по ветвям"><button class="active" data-filter="all" type="button">Все</button><button data-filter="Булгаковы" type="button">Булгаковы</button><button data-filter="Кривошеины" type="button">Кривошеины</button><button data-filter="Логиновы" type="button">Логиновы</button><button data-filter="Огурцовы" type="button">Огурцовы</button><button data-filter="Марковы" type="button">Марковы</button><button data-filter="hypothesis" type="button">Гипотезы</button></div><div id="generations"></div></div><div class="diagram-help" id="diagram-help" hidden>Перемещай схему пальцем • увеличивай двумя пальцами</div><div class="viewport" id="vp"><div class="stage" id="stage"><svg class="edges" id="edges" width="3250" height="1430" viewBox="0 0 3250 1430" aria-hidden="true"></svg></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Булгаковы</span><span><i style="background:var(--green)"></i>Кривошеины и Логиновы</span><span><i style="background:var(--paternal)"></i>Марковы · отцовская ветвь</span><span><i style="background:var(--gold)"></i>Запросы / гипотезы</span><span>Пунктир: предположение или семейная связь</span><span class="hint">Перетаскивай схему · нажми на карточку</span></div></div><div class="bottom-note"><b>Важно:</b> * Старшие поколения включают гипотезы (ветвь Анисима и предполагаемая фамилия Макара). Мавра (Марфа) Антоновна объединена в одну карточку по решению семьи; тождество имён в документах пока не доказано. Совпадение ФИО с архивной записью ещё не доказывает родство. Даты и связи по семейным сведениям отмечены; документы запрашиваются там, где уже найден конкретный источник.</div></section>
+<main class="wrap"><header class="hero"><div><div class="eyebrow">1 января 2027 · исследование продолжается</div><h1>История нашей семьи</h1><p>Семь поколений в семейных фотографиях, воспоминаниях и документах.</p></div><div class="stats"><div class="stat"><b>7</b><span>поколений*</span></div><div class="stat"><b>47</b><span>человек</span></div><div class="stat"><b>45</b><span>фото и документов</span></div></div></header>
+<section class="section active" id="tree"><div class="panel"><div class="toolbar"><div class="searchwrap"><input id="search" placeholder="Найти родных…" autocomplete="off" aria-label="Поиск родственника"><div class="searchres" id="searchres" hidden></div></div><div class="view-switch" aria-label="Вид древа"><button type="button" id="mobile-line-mode" class="mobile-only">Линия</button><button type="button" id="list-mode"><span class="desktop-label">Поколения</span><span class="mobile-label">Все люди</span></button><button type="button" id="diagram-mode" class="active">Схема</button></div><div class="actions"><div class="diagram-controls" id="diagram-controls"><button class="tool" id="minus" aria-label="Уменьшить">−</button><span class="zoomnum" id="zoom">100%</span><button class="tool" id="plus" aria-label="Увеличить">+</button><button class="tool" id="fit">Всё древо</button></div><button class="tool" id="archive">Только архивные находки</button></div></div><div class="mobile-line" id="mobile-line" hidden><div class="mobile-line-head"><div><div class="eyebrow">По поколениям</div><h2>Прямая семейная линия</h2><p>От Кирилла к старшим поколениям. Нажми на карточку, чтобы открыть историю и источники.</p></div></div><div id="mobile-ancestors"></div><button class="all-people-action" id="mobile-all-action">Посмотреть всех родственников <span>→</span></button></div><div class="people-list" id="people-list" hidden><div class="list-intro"><p>Подписи показывают, кем каждый приходится Кириллу по семейной линии. Нажми на карточку, чтобы открыть историю и документы.</p><button class="tool" id="expand-all">Раскрыть всё</button></div><div class="mobile-filters mobile-only" aria-label="Фильтр по ветвям"><button class="active" data-filter="all" type="button">Все</button><button data-filter="Булгаковы" type="button">Булгаковы</button><button data-filter="Кривошеины" type="button">Кривошеины</button><button data-filter="Логиновы" type="button">Логиновы</button><button data-filter="Огурцовы" type="button">Огурцовы</button><button data-filter="Марковы" type="button">Марковы</button><button data-filter="hypothesis" type="button">Гипотезы</button></div><div id="generations"></div></div><div class="diagram-help" id="diagram-help" hidden>Перемещай схему пальцем • увеличивай двумя пальцами</div><div class="viewport" id="vp"><div id="terrain" aria-hidden="true"></div><div id="rig"><div class="stage" id="stage"><svg class="edges" id="edges" width="3250" height="1430" viewBox="0 0 3250 1430" aria-hidden="true"></svg></div></div></div><div class="legend"><span><i style="background:var(--blue)"></i>Булгаковы</span><span><i style="background:var(--green)"></i>Кривошеины и Логиновы</span><span><i style="background:var(--paternal)"></i>Марковы · отцовская ветвь</span><span><i style="background:var(--gold)"></i>Запросы / гипотезы</span><span>Пунктир: предположение или семейная связь</span><span class="hint">Перетаскивай схему · нажми на карточку</span></div></div><div class="bottom-note"><b>Важно:</b> * Старшие поколения включают гипотезы (ветвь Анисима и предполагаемая фамилия Макара). Мавра (Марфа) Антоновна объединена в одну карточку по решению семьи; тождество имён в документах пока не доказано. Совпадение ФИО с архивной записью ещё не доказывает родство. Даты и связи по семейным сведениям отмечены; документы запрашиваются там, где уже найден конкретный источник.</div></section>
 <section class="section" id="summary"><div class="summary-grid" id="summarygrid"></div><div class="bottom-note"><b>Следующий этап.</b> Ждём ответы на четыре запроса от 31.12.2026, включая четыре метрические записи Кривошеиных из Астраханского архива. С 1 февраля проверяем получение метрических книг села Золотое (ГАСО, ф. 637, оп. 18, д. 48 и 50). Отдельно ищем запись о браке Александра с Верой, кадровое дело Галины и документы об Александре Ивановиче Маркове, родившемся в 1951 году в Ростовской области.</div></section>
 <section class="section" id="gallery"><div class="gallery" id="gallerygrid"></div></section></main>
 <footer>Публичная версия семейного архива · Личные документы и даты жизни современных поколений не опубликованы · 01.01.2027</footer>
@@ -198,29 +295,172 @@ union(980,1005,111,true);route([[992.5,111],[992.5,204],[1022.5,204],[1022.5,235
 route([[1022.5,367],[1022.5,414],[795,414],[795,460]],O,true);
 route([[1022.5,414],[1022.5,460]],O,true);dot(1022.5,414,O);label(1037,395,'предполагаемый отец',O,'line-label');
 
-for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='kirill'?' kirill':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.innerHTML='<span class="familyname kinship">'+esc(p.kinshipShort)+'</span><span class="name">'+esc(htmlName(p))+'</span><span class="date">'+esc(p.dates)+'</span><span class="status">'+esc(p.badge)+'</span><span class="mini'+(p.avatar?'':' initial-mini')+'">'+avatarMarkup(p)+'</span>';b.onclick=()=>openPerson(p.id);stage.append(b)}
-function setTransform(){stage.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';$('#zoom').textContent=Math.round(scale*100)+'%'}
-function fit(){if(viewMode!=='diagram'||!vp.clientWidth)return;scale=Math.min((vp.clientWidth-24)/3250,(vp.clientHeight-24)/1430);tx=(vp.clientWidth-3250*scale)/2;ty=(vp.clientHeight-1430*scale)/2;setTransform()}
-function focusPerson(id){const p=lookup[id];if(currentTab!=='tree')selectTab('tree');if(viewMode==='line')return;if(viewMode==='list'){let el=document.querySelector('[data-list-id="'+id+'"]');if(el){let details=el.closest('details');if(details)details.open=true;}return}scale=Math.max(scale,Math.min(1.0, vp.clientWidth/550));tx=vp.clientWidth/2-(p.x+diagramX+p.w/2)*scale;ty=vp.clientHeight/2-(p.y+p.h/2)*scale;setTransform();document.querySelectorAll('.person').forEach(e=>e.classList.toggle('focus',e.dataset.id===id))}
-function zoomBy(mult,cx=vp.clientWidth/2,cy=vp.clientHeight/2){let newS=Math.max(.16,Math.min(2.2,scale*mult));let rat=newS/scale;tx=cx-(cx-tx)*rat;ty=cy-(cy-ty)*rat;scale=newS;setTransform()}
-$('#fit').onclick=fit;$('#minus').onclick=()=>zoomBy(.82);$('#plus').onclick=()=>zoomBy(1.22);
-$('#archive').onclick=()=>{filter=!filter;$('#archive').textContent=filter?'Показать всех':'Только архивные находки';document.querySelectorAll('.person,.list-person,.mobile-person').forEach(e=>e.classList.toggle('dim',filter&&!['archive','request'].includes(e.dataset.status)))};
-let drag=null,ignoreClick=false,pinch=null;const pointers=new Map();
+for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='kirill'?' kirill':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.innerHTML='<span class="familyname kinship">'+esc(p.kinshipShort)+'</span><span class="name">'+esc(htmlName(p))+'</span><span class="date">'+esc(p.dates)+'</span><span class="status">'+esc(p.badge)+'</span><span class="mini'+(p.avatar?'':' initial-mini')+'">'+avatarMarkup(p)+'</span>';b.onclick=()=>{remember();toPerson(p.id,620,true);openPerson(p.id)};stage.append(b)}
+
+// The camera stores the same world coordinates as the original archive.
+const rig=$('#rig'),terrain=$('#terrain'),atlas=$('#tree'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let depthOn=true,frame=0,lastSpot=null,visited=[],lastWidth=0,lastHeight=0,overview=false;
+try{depthOn=localStorage.getItem('archive-depth')!=='off'}catch{}
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function icon(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'}
+const expandIcon='M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',shrinkIcon='M10 4v6H4m10-6v6h6m-6 10v-6h6M4 14h6v6';
+const stops=[['savva','Булгаковы'],['fyodor','Кривошеины'],['loginov','Логиновы'],['markov_alexander','Марковы'],['kirill','Кирилл']];
+vp.insertAdjacentHTML('beforeend','<nav id="places" class="atlas-ui" aria-label="Перейти к ветви">'+stops.map(([id,name])=>'<button data-go="'+id+'">'+name+'</button>').join('')+'</nav><div class="atlas-ui" id="options"><button id="returnMap" title="Назад" aria-label="Вернуться к предыдущему виду" disabled>'+icon('M10 5 3 12l7 7M3 12h12a6 6 0 0 1 6 6')+'</button><button id="depth" title="Объёмные эффекты">'+icon('M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10')+'3D</button><button id="expandMap" title="Развернуть схему" aria-label="Развернуть схему">'+icon(expandIcon)+'</button></div><div class="atlas-ui" id="mapKey" title="Перейти в эту часть древа"><svg viewBox="0 0 3250 1430" aria-hidden="true">'+people.map(p=>'<rect x="'+(p.x+diagramX)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="28" fill="'+(p.branch==='Булгаковы'?'#9cc6d8':p.branch==='Марковы'?'#e1b5ed':'#a9cfb8')+'" opacity=".65"/>').join('')+'<rect id="bounds" fill="#ffe0a42a" stroke="#ffe0a4" stroke-width="34" rx="50"/></svg></div>');
+vp.append($('#diagram-controls'));
+$('#diagram-controls').classList.add('atlas-ui');
+vp.tabIndex=0;
+vp.setAttribute('aria-label','Семейное древо. Стрелки перемещают схему, плюс и минус меняют масштаб.');
+// Fine contours drift more slowly than the family cards.
+terrain.innerHTML='<svg viewBox="0 0 1500 800" preserveAspectRatio="none" fill="none" stroke="#d7cc99" stroke-width=".75">'+Array.from({length:22},(_,i)=>'<path transform="translate('+(-i*9)+' '+(-i*8)+')" d="M-50 610C350 410 35 325 374 219S460 10 930 -80"/><path transform="translate('+(i*10)+' '+(i*9)+')" d="M650 870C800 620 1110 788 1210 515S1410 475 1580 188"/>').join('')+'</svg>';
+const bounds=$('#bounds'),mapKey=$('#mapKey'),goButtons=[...vp.querySelectorAll('[data-go]')],nodes=[...stage.querySelectorAll('.person')];
+const moving=()=>depthOn&&!reduced.matches;
+function markSpot(id){
+ lastSpot=id;
+ nodes.forEach(el=>el.classList.toggle('focus',el.dataset.id===id));
+ goButtons.forEach(el=>el.classList.toggle('current',el.dataset.go===id));
+}
+function setTransform(ax=0,ay=0,z=0){
+ const W=vp.clientWidth,H=vp.clientHeight;
+ if(!W||!H)return;
+ lastWidth=W;lastHeight=H;
+ stage.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+scale+')';
+ rig.style.transform=moving()&&(ax||ay||z)?'perspective(1300px) translateZ('+z+'px) rotateX('+ax+'deg) rotateY('+ay+'deg)':'none';
+ terrain.style.transform=moving()?'translate3d('+clamp((tx-W/2+1625*scale)*.05,-82,82)+'px,'+clamp((ty-H/2+715*scale)*.05,-82,82)+'px,0)':'none';
+ $('#zoom').textContent=Math.round(scale*100)+'%';
+ for(const [k,v] of Object.entries({x:-tx/scale,y:-ty/scale,width:W/scale,height:H/scale}))bounds.setAttribute(k,v);
+}
+function cancelMove(){cancelAnimationFrame(frame);frame=0;rig.style.transform='none'}
+function remember(){
+ if(!lastWidth)return;
+ visited.push({x:(lastWidth/2-tx)/scale,y:(lastHeight/2-ty)/scale,s:scale,id:lastSpot,all:overview});
+ if(visited.length>35)visited.shift();
+ $('#returnMap').disabled=false;
+}
+function fly(x,y,s,ms=780){
+ cancelMove();
+ const W=vp.clientWidth,H=vp.clientHeight;
+ const a=(W/2-tx)/scale,b=(H/2-ty)/scale,k=scale;
+ const dx=(x-a)*Math.min(k,s),dy=(y-b)*Math.min(k,s);
+ const dist=Math.hypot(dx,dy),arc=moving()?Math.min(.4,dist/3600):0;
+ const start=performance.now();
+ function step(now){
+  const u=reduced.matches||!ms?1:clamp((now-start)/ms,0,1),t=u*u*(3-2*u);
+  const curve=Math.sin(Math.PI*t);
+  scale=k*Math.pow(s/k,t)*(1-arc*curve);
+  tx=W/2-(a+(x-a)*t)*scale;ty=H/2-(b+(y-b)*t)*scale;
+  if(u===1){frame=0;setTransform();return}
+  setTransform(curve*clamp(4+dy/120,-7,9),-curve*clamp(dx/105,-9,9),-curve*48);
+  frame=requestAnimationFrame(step);
+ }
+ step(start);
+}
+function fitScale(){return Math.min((vp.clientWidth-24)/3250,Math.max(100,vp.clientHeight-134)/1430)}
+function fit(ms=740){if(viewMode!=='diagram'||!vp.clientWidth)return;overview=true;markSpot(null);fly(1625,715,fitScale(),ms)}
+function toPerson(id,ms=820,behind=false){
+ const p=lookup[id];if(!p||!vp.clientWidth)return;
+ const W=vp.clientWidth,H=vp.clientHeight;
+ const s=clamp(Math.min((W-38)/p.w,(H-140)/p.h,W<701?1:1.04),.62,1.08);
+ const off=behind&&W>840?Math.min(255,W*.24):0;
+ overview=false;markSpot(id);
+ fly(p.x+diagramX+p.w/2+off/s,p.y+p.h/2,s,ms);
+}
+function focusPerson(id){
+ if(currentTab!=='tree')selectTab('tree');
+ if(viewMode==='diagram'){remember();toPerson(id,760,true)}
+ else if(viewMode==='list'){const el=document.querySelector('[data-list-id="'+id+'"]');if(el)el.closest('details').open=true}
+}
+function startMap(){
+ if(!vp.clientWidth||viewMode!=='diagram')return;
+ if(lastWidth){resizeMap();return}
+ const W=vp.clientWidth,H=vp.clientHeight;
+ const p=lookup.savva, x=p.x+diagramX+p.w/2+(W>700?60:0),y=p.y+p.h/2;
+ const s=clamp(Math.min(W/1220,(H-120)/640),.66,.97);
+ scale=s*.76;tx=W/2-x*scale;ty=H/2-y*scale;
+ markSpot('savva');fly(x,y,s,900);
+}
+function resizeMap(){
+ if(!vp.clientWidth||viewMode!=='diagram')return;
+ if(!lastWidth){startMap();return}
+ if(lastWidth===vp.clientWidth&&lastHeight===vp.clientHeight)return;
+ cancelMove();if(overview){fit(0);return}
+ tx+=(vp.clientWidth-lastWidth)/2;ty+=(vp.clientHeight-lastHeight)/2;setTransform()
+}
+function zoomBy(mult,cx=vp.clientWidth/2,cy=vp.clientHeight/2,ms=230){
+ const s=clamp(scale*mult,Math.min(.15,fitScale()),2.2);
+ overview=false;
+ fly((cx-tx)/scale+(vp.clientWidth/2-cx)/s,(cy-ty)/scale+(vp.clientHeight/2-cy)/s,s,ms);
+}
+function syncDepth(){
+ vp.classList.toggle('depth',moving());$('#depth').setAttribute('aria-pressed',String(moving()));
+ cancelMove();setTransform()
+}
+$('#depth').onclick=()=>{depthOn=!depthOn;try{localStorage.setItem('archive-depth',depthOn?'on':'off')}catch{}syncDepth()};
+reduced.addEventListener('change',syncDepth);
+vp.classList.toggle('depth',moving());$('#depth').setAttribute('aria-pressed',String(moving()));
+function fullMap(on){
+ atlas.classList.toggle('expanded',on);
+ const b=$('#expandMap');b.innerHTML=icon(on?shrinkIcon:expandIcon);
+ b.title=on?'Свернуть схему':'Развернуть схему';b.setAttribute('aria-label',b.title);
+ resizeMap()
+}
+$('#expandMap').onclick=()=>fullMap(!atlas.classList.contains('expanded'));
+$('#returnMap').onclick=()=>{const v=visited.pop();if(!v)return;$('#returnMap').disabled=!visited.length;markSpot(v.id);if(v.all)fit();else{overview=false;fly(v.x,v.y,v.s)}};
+goButtons.forEach(b=>b.onclick=()=>{remember();toPerson(b.dataset.go);b.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced.matches?'instant':'smooth'})});
+mapKey.onclick=e=>{const r=mapKey.querySelector('svg').getBoundingClientRect();remember();markSpot(null);overview=false;fly(3250*clamp((e.clientX-r.left)/r.width,0,1),1430*clamp((e.clientY-r.top)/r.height,0,1),Math.max(scale,.8))};
+$('#fit').onclick=()=>{remember();fit()};$('#minus').onclick=()=>zoomBy(.81);$('#plus').onclick=()=>zoomBy(1.24);
+function showOnMap(id){
+ closeDrawer();if(currentTab!=='tree')selectTab('tree');if(viewMode!=='diagram')setView('diagram');
+ remember();toPerson(id);vp.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+}
+function addMapLink(id){
+ const btn=document.createElement('button');btn.id='onMap';btn.textContent='Показать на схеме';
+ btn.onclick=()=>showOnMap(id);$('#drawercontent .profile-head').after(btn);
+}
+vp.addEventListener('keydown',e=>{
+ if(e.target!==vp)return;
+ const delta={ArrowLeft:[95,0],ArrowRight:[-95,0],ArrowUp:[0,95],ArrowDown:[0,-95]}[e.key];
+ if(delta){e.preventDefault();overview=false;fly((vp.clientWidth/2-tx-delta[0])/scale,(vp.clientHeight/2-ty-delta[1])/scale,scale,170)}
+ if(['+','=','-'].includes(e.key))zoomBy(e.key==='-'?.8:1.25)
+});
+stage.addEventListener('pointermove',e=>{
+ if(!moving()||drag||e.pointerType!=='mouse')return;
+ const el=e.target.closest('.person');if(!el)return;
+ const r=el.getBoundingClientRect();
+ el.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*11+'deg');
+ el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg')
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!activePhoto&&!activePerson&&atlas.classList.contains('expanded'))fullMap(false)},true);
+new ResizeObserver(resizeMap).observe(vp);
+$('#archive').textContent='Архивные';$('#archive').setAttribute('aria-pressed','false');$('#archive').onclick=()=>{filter=!filter;$('#archive').textContent=filter?'Все люди':'Архивные';$('#archive').setAttribute('aria-pressed',String(filter));document.querySelectorAll('.person,.list-person,.mobile-person').forEach(e=>e.classList.toggle('dim',filter&&!['archive','request'].includes(e.dataset.status)))};
+let sample,velocityX=0,velocityY=0;let drag=null,ignoreClick=false,pinch=null;const pointers=new Map();
 vp.addEventListener('dragstart',e=>e.preventDefault());
 vp.addEventListener('selectstart',e=>e.preventDefault());
 function pinchPoints(){const p=Array.from(pointers.values()).slice(0,2);if(p.length<2)return null;const r=vp.getBoundingClientRect();return {x:(p[0].x+p[1].x)/2-r.left,y:(p[0].y+p[1].y)/2-r.top,d:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y))}}
-vp.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const p=pinchPoints();pinch={d:p.d,scale,wx:(p.x-tx)/scale,wy:(p.y-ty)/scale};ignoreClick=true;drag=null;for(const id of pointers.keys()){try{vp.setPointerCapture(id)}catch{}}stage.classList.add('dragging');vp.classList.add('drag');e.preventDefault();return}ignoreClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,moved:false};if(!e.target.closest('button'))e.preventDefault()});
-vp.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&pointers.size>=2){const p=pinchPoints();scale=Math.max(.15,Math.min(2.2,pinch.scale*p.d/pinch.d));tx=p.x-pinch.wx*scale;ty=p.y-pinch.wy*scale;setTransform();e.preventDefault();return}if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;ignoreClick=true;try{vp.setPointerCapture(e.pointerId)}catch{}vp.classList.add('drag');stage.classList.add('dragging');window.getSelection()?.removeAllRanges()}e.preventDefault();tx=drag.tx+dx;ty=drag.ty+dy;setTransform()});
-function endDrag(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(pinch){pinch=null;if(pointers.size===1){const [id,p]=pointers.entries().next().value;drag={id,x:p.x,y:p.y,tx,ty,moved:true};return}}if(!pointers.size){drag=null;vp.classList.remove('drag');stage.classList.remove('dragging')}}
+vp.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('.atlas-ui')){ignoreClick=false;return}cancelMove();velocityX=velocityY=0;sample={x:e.clientX,y:e.clientY,t:performance.now()};pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size>=2){const p=pinchPoints();pinch={d:p.d,scale,wx:(p.x-tx)/scale,wy:(p.y-ty)/scale};ignoreClick=true;drag=null;for(const id of pointers.keys()){try{vp.setPointerCapture(id)}catch{}}stage.classList.add('dragging');vp.classList.add('drag');e.preventDefault();return}ignoreClick=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty,moved:false};if(!e.target.closest('button'))e.preventDefault()});
+vp.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&pointers.size>=2){const p=pinchPoints();overview=false;scale=clamp(pinch.scale*p.d/Math.max(1,pinch.d),Math.min(.15,fitScale()),2.2);tx=p.x-pinch.wx*scale;ty=p.y-pinch.wy*scale;setTransform();e.preventDefault();return}if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;ignoreClick=true;try{vp.setPointerCapture(e.pointerId)}catch{}vp.classList.add('drag');stage.classList.add('dragging');window.getSelection()?.removeAllRanges()}e.preventDefault();overview=false;tx=drag.tx+dx;ty=drag.ty+dy;
+const now=performance.now(),dt=Math.max(9,now-sample.t);
+velocityX=.4*velocityX+.6*(e.clientX-sample.x)/dt;
+velocityY=.4*velocityY+.6*(e.clientY-sample.y)/dt;
+sample={x:e.clientX,y:e.clientY,t:now};
+setTransform(clamp(-velocityY*1.6,-3,3),clamp(velocityX*1.6,-3,3))});
+function endDrag(e){if(!pointers.has(e.pointerId))return;pointers.delete(e.pointerId);if(pinch){pinch=null;velocityX=velocityY=0;if(pointers.size===1){const [id,p]=pointers.entries().next().value;drag={id,x:p.x,y:p.y,tx,ty,moved:true};return}}if(!pointers.size){
+if(drag?.moved&&moving()&&e.type==='pointerup'&&performance.now()-sample.t<65){
+ const vx=clamp(velocityX,-2.5,2.5),vy=clamp(velocityY,-2.5,2.5),x=tx,y=ty,t=performance.now();
+ function glide(now){const u=clamp((now-t)/330,0,1),k=1-(1-u)**3;
+ tx=x+vx*110*k;ty=y+vy*110*k;setTransform(-vy*(1-k),vx*(1-k));
+ frame=u<1?requestAnimationFrame(glide):0}
+ frame=requestAnimationFrame(glide)
+}else setTransform();
+drag=null;vp.classList.remove('drag');stage.classList.remove('dragging')}}
 vp.addEventListener('pointerup',endDrag);vp.addEventListener('pointercancel',endDrag);vp.addEventListener('lostpointercapture',endDrag);vp.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)endDrag(e)});
 vp.addEventListener('click',e=>{if(ignoreClick){e.preventDefault();e.stopImmediatePropagation();ignoreClick=false}},true);
-vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+vp.addEventListener('wheel',e=>{if(e.target.closest('.atlas-ui'))return;e.preventDefault();const r=vp.getBoundingClientRect();zoomBy(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top,0)},{passive:false});
 const pairIndex=[['fyodor_b','anna_b','Супруги · перепись и метрика'],['nikolai','mavra_e','Предполагаемая пара'],['makar','maria','Родители Анны · уточняем'],['fyodor','marfa','Супруги · по метрикам'],['loginov','anna','Предполагаемая пара'],['alex','vera','Супруги'],['ernst','galina','Супруги'],['savva','savva_sp','Семья'],['emma','emma_sp','Супруги · по семье'],['alla_son','alla_son_sp','Супруги · по семье'],['alla_sp','alla','Супруги · по семье']];
 function avatarMarkup(p){if(!p.avatar||!photos[p.avatar.photo])return '<span class="avatar-letter" aria-hidden="true">'+esc(p.id==='raisa'&&p.badge==='Данные скрыты'?'?':p.status==='unknown'?'?':initial(p))+'</span>';const a=p.avatar,ph=photos[a.photo],[x,y,x2,y2]=a.crop,c=x2-x;return '<span class="avatar-window" aria-hidden="true"><img alt="" src="'+esc(ph.src)+'" draggable="false" style="width:'+(ph.w/c*100)+'%;height:'+(ph.h/c*100)+'%;left:'+(-x/c*100)+'%;top:'+(-y/c*100)+'%"></span>'}
 function initial(p){return p.short.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
 function listCard(p){let b=document.createElement('button');b.type='button';b.className='list-person';b.dataset.listId=p.id;b.dataset.status=p.status;b.dataset.branch=p.branch;b.style.setProperty('--branch',branch(p));b.innerHTML='<span class="'+(p.avatar?'list-thumb':'list-initial')+'">'+avatarMarkup(p)+'</span>'+'<span class="list-copy"><span class="list-name">'+esc(p.name)+'</span><span class="list-kinship">'+esc(p.kinship)+'</span>'+(p.dates?'<span class="list-date">'+esc(p.dates)+'</span>':'')+'<span class="list-status">'+esc(p.badge)+'</span></span><span class="list-arrow" aria-hidden="true">›</span>';b.onclick=()=>openPerson(p.id);return b}
 function renderList(){const container=$('#generations');container.innerHTML='';const rows=[...new Set(people.map(p=>p.y))].sort((a,b)=>b-a);const headings=['Современное поколение','Родители','Бабушки и дедушки','Прадеды и прабабушки','Прапрадеды и прапрабабушки','Пятое поколение предков','Шестое поколение предков'];let visible=0;rows.forEach((y,i)=>{const row=people.filter(p=>p.y===y&&!(p.badge==='Данные скрыты'||(p.id==='kirill'&&p.short==='Составитель архива'))).sort((a,b)=>{const main=new Set(['kirill','raisa','markov_alexander','ernst','galina','alex','vera','fyodor','marfa','anisim','nikolai','mavra_e']);return Number(main.has(b.id))-Number(main.has(a.id))||a.x-b.x});if(!row.length)return;let detail=document.createElement('details');detail.className='generation';detail.open=innerWidth<=700||visible<2;visible++;let summary=document.createElement('summary');summary.innerHTML='<span class="gen-number">'+(i+1)+'</span><span>'+esc(headings[i]||'Старшие поколения')+'</span><span class="gen-count">'+row.length+'</span>';detail.append(summary);let grid=document.createElement('div');grid.className='gen-cards';const used=new Set;for(const p of row){if(used.has(p.id))continue;let pair=pairIndex.find(x=>x.slice(0,2).includes(p.id)&&x.slice(0,2).every(id=>row.some(q=>q.id===id)));if(pair){let group=document.createElement('div');group.className='list-pair';let cap=document.createElement('span');cap.textContent=pair[2];group.append(cap);for(const id of pair.slice(0,2)){group.append(listCard(lookup[id]));used.add(id)}grid.append(group)}else{grid.append(listCard(p));used.add(p.id)}}detail.append(grid);container.append(detail)})}
-function setView(mode){viewMode=mode;const list=mode==='list',line=mode==='line',diagram=mode==='diagram';$('#people-list').hidden=!list;$('#mobile-line').hidden=!line;vp.hidden=!diagram;$('#diagram-controls').hidden=!diagram;$('#diagram-help').hidden=!diagram;$('#archive').classList.toggle('mobile-hidden',!diagram);for(const [id,active] of [['list-mode',list],['diagram-mode',diagram],['mobile-line-mode',line]]){$('#'+id).classList.toggle('active',active);$('#'+id).setAttribute('aria-pressed',String(active))}if(diagram)requestAnimationFrame(()=>{fit();if(innerWidth<=700){let p=lookup.ernst;scale=Math.max(.65,scale);tx=vp.clientWidth/2-(p.x+diagramX+p.w/2)*scale;ty=vp.clientHeight/2-(p.y+p.h/2)*scale;setTransform()}})}
+function setView(mode){viewMode=mode;const list=mode==='list',line=mode==='line',diagram=mode==='diagram';$('#people-list').hidden=!list;$('#mobile-line').hidden=!line;vp.hidden=!diagram;$('#diagram-controls').hidden=!diagram;$('#diagram-help').hidden=!diagram;$('#archive').classList.toggle('mobile-hidden',!diagram);for(const [id,active] of [['list-mode',list],['diagram-mode',diagram],['mobile-line-mode',line]]){$('#'+id).classList.toggle('active',active);$('#'+id).setAttribute('aria-pressed',String(active))}if(diagram)startMap();else cancelMove()}
 $('#list-mode').onclick=()=>setView('list');$('#diagram-mode').onclick=()=>setView('diagram');$('#mobile-line-mode').onclick=()=>setView('line');$('#mobile-all-action').onclick=()=>{setView('list');$('#search').focus({preventScroll:true});$('#search').blur();window.scrollTo({top:0,behavior:'smooth'})};
 const mainGenerations=[['Самое младшее поколение',['kirill']],['Родители',['raisa','markov_alexander']],['Бабушки и дедушки',['ernst','galina']],['Прадеды и прабабушки',['savva','savva_sp','alex','vera']],['Прапрадеды и прапрабабушки',['fyodor_b','anna_b','fyodor','marfa','loginov','anna']],['Пятое поколение предков',['anisim','makar','maria']],['Шестое поколение предков',['nikolai','mavra_e']]];
 function mobileCard(p){let b=document.createElement('button');b.type='button';b.className='mobile-person '+p.status;b.dataset.status=p.status;b.dataset.id=p.id;b.style.setProperty('--branch',branch(p));b.setAttribute('aria-label',p.name+' — '+p.kinship);const uncertain=['hypothesis','request','unknown'].includes(p.status);b.innerHTML='<span class="mobile-face">'+avatarMarkup(p)+'</span><span class="mobile-card-copy"><span class="mobile-kin">'+esc(p.kinshipShort)+'</span><span class="mobile-person-name">'+esc(p.short)+'</span>'+(p.dates?'<span class="mobile-date">'+esc(p.dates)+'</span>':'')+'<span class="mobile-status '+(uncertain?'uncertain':'')+'">'+(uncertain?'Связь уточняется':p.status==='archive'?'Документы':'По семье')+'</span></span><span class="mobile-chevron" aria-hidden="true">›</span>';b.onclick=()=>openPerson(p.id);return b}
@@ -231,11 +471,11 @@ document.querySelectorAll('.mobile-filters button').forEach(b=>b.onclick=()=>mob
 function syncExpandLabel(){const panels=[...document.querySelectorAll('.generation')].filter(e=>!e.hidden);$('#expand-all').textContent=panels.some(e=>!e.open)?'Раскрыть всё':'Свернуть всё'}
 $('#expand-all').onclick=()=>{const panels=[...document.querySelectorAll('.generation')].filter(e=>!e.hidden);let show=panels.some(e=>!e.open);panels.forEach(e=>e.open=show);syncExpandLabel()};
 renderList();syncExpandLabel();document.querySelectorAll('.generation').forEach(e=>e.addEventListener('toggle',syncExpandLabel));
-function selectTab(tab){currentTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));if(tab==='tree'&&viewMode==='diagram')requestAnimationFrame(fit)}
+function selectTab(tab){currentTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));if(tab==='tree'&&viewMode==='diagram')requestAnimationFrame(startMap)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
 function openPerson(id){const p=lookup[id];activePerson=id;$('#drawercontent').innerHTML='<div class="profile-head"><span class="profile-large">'+avatarMarkup(p)+'</span><div class="profile-text"><div class="eyebrow">'+esc(p.branch)+'</div><h2>'+esc(p.name)+'</h2><div class="kinship-profile">'+esc(p.kinship)+'</div><p class="d-date">'+esc(p.dates)+'</p><span class="badge">'+esc(p.badge)+'</span></div></div>'+ (p.images.length?'<h4>Фотографии и документы</h4><div class="photos">'+p.images.map(k=>'<button data-photo="'+k+'" aria-label="Открыть фотографию">'+imageFrame(k,195,132)+'</button>').join('')+'</div>':'')+'<h4>Что известно</h4>'+p.bio.map(s=>'<p>'+esc(s)+'</p>').join('')+(p.sources.length?'<h4>Документы и источники</h4><div class="refs">'+p.sources.map(s=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label)+' ↗</a>').join('')+'</div>':'')+(p.rel.length?'<h4>Связанные лица (включая гипотезы)</h4><div class="rels">'+p.rel.map(id=>'<button data-rel="'+id+'">'+esc(lookup[id].short)+' <small>('+esc(lookup[id].kinshipShort)+')</small></button>').join('')+'</div>':'');
-$('#drawercontent').querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>openPhoto(b.dataset.photo));$('#drawercontent').querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{focusPerson(b.dataset.rel);openPerson(b.dataset.rel)});$('#overlay').classList.add('open');$('.drawer').scrollTop=0;document.body.style.overflow='hidden'}
-function closeDrawer(){$('#overlay').classList.remove('open');if(!$('#lightbox').classList.contains('open'))document.body.style.overflow='';activePerson=null}
+addMapLink(id);$('#drawercontent').querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>openPhoto(b.dataset.photo));$('#drawercontent').querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{focusPerson(b.dataset.rel);openPerson(b.dataset.rel)});$('#overlay').classList.add('open');$('.drawer').scrollTop=0;document.body.style.overflow='hidden'}
+function closeDrawer(){if(activePerson&&viewMode==='diagram'&&currentTab==='tree'&&lastSpot===activePerson)toPerson(activePerson,410);$('#overlay').classList.remove('open');if(!$('#lightbox').classList.contains('open'))document.body.style.overflow='';activePerson=null}
 $('#drawerclose').onclick=closeDrawer;$('#overlay').onclick=e=>{if(e.target===$('#overlay'))closeDrawer()};
 const ordered=["mother_adult","father_adult","bulgakov_family_clean","mother","edgar_school_1954","edgar_group","emma_family","valentin_family","pair1936","hospital","old","galina","pair","group","marfa_cert","savva_military","savva_metric_1898","bulgak_census_cover","bulgak_census_1897","bulgak_census_neighbor","portrait","astra","reverse","three","studio","left","right","seal","family_galina_yuri","alex_awards","yuri_portrait","pair_young","galina_school","emma_portrait","bulgakov_children","alla_savva_1969","metrika_iii_1","metrika_iii_2","metrika_iii_3","metrika_iii_4","metrika_iii_5","metrika_iii_6","metrika_iii_7","metrika_iii_8","metrika_iii_9"];
 function openPhoto(k){activePhoto=k;let p=photos[k];$('#lightbox').classList.add('open');$('#lighttitle').textContent=p.title;$('#lightcaption').textContent=p.caption;$('#lightimage').innerHTML=imageFrame(k,Math.min(780,innerWidth-45),innerHeight*.72);document.body.style.overflow='hidden'}
@@ -249,6 +489,6 @@ const summaryOrder=['fyodor_b','anna_b','nikodim_b','porfiry_b','nadezhda_b','an
 for(const k of ordered){let p=photos[k];let a=document.createElement('article');a.className='photo-card';a.tabIndex=0;a.setAttribute('role','button');a.innerHTML='<div class="imagewell"></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.caption)+'</p>';a.onclick=()=>openPhoto(k);a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(k)}};$('#gallerygrid').append(a);a.dataset.key=k}
 function layoutGallery(){document.querySelectorAll('.photo-card').forEach(a=>{let well=a.querySelector('.imagewell');if(well.clientWidth)well.innerHTML=imageFrame(a.dataset.key,well.clientWidth-10,well.clientHeight-10)})}
 document.querySelector('[data-tab=gallery]').addEventListener('click',()=>requestAnimationFrame(layoutGallery));
-let isMobile=innerWidth<=700;window.addEventListener('resize',()=>{const next=innerWidth<=700;if(next!==isMobile){isMobile=next;setView(isMobile?'line':'diagram');mobileFilter('all')}if(currentTab==='tree'&&viewMode==='diagram')fit();if(currentTab==='gallery')layoutGallery();if(activePhoto)openPhoto(activePhoto)});
-requestAnimationFrame(()=>setView(isMobile?'line':'diagram'))
+let isMobile=innerWidth<=700;window.addEventListener('resize',()=>{const next=innerWidth<=700;if(next!==isMobile){isMobile=next;if(!isMobile&&viewMode==='line')setView('diagram');mobileFilter('all')}resizeMap();if(currentTab==='gallery')layoutGallery();if(activePhoto)openPhoto(activePhoto)});
+setView('diagram')
 </script></body></html>
