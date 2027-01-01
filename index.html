@@ -257,6 +257,25 @@ html:has(#tree.expanded){overflow:hidden}
 .branch-bar .scope-count{margin-left:auto;font-size:12px;color:var(--muted)}
 .branch-hidden{display:none!important}
 @media(max-width:700px){.branch-bar{gap:6px;padding:9px 10px}.branch-bar .branch-title{width:100%;margin:0}.branch-bar button{font-size:11px;padding:6px 9px}.branch-bar .scope-count{margin-left:0}}
+
+/* Selected genealogy line: preserve the color and dash style of each source link. */
+#stage.line-focus-active .person.line-away{opacity:.13!important;filter:saturate(.22);box-shadow:none}
+#stage.line-focus-active .person.line-member{opacity:1!important;filter:none}
+#stage.line-focus-active .person.line-picked{outline:3px solid #ffd998;outline-offset:4px;box-shadow:0 0 34px #ffd99872;z-index:6}
+#stage.line-focus-active .person.line-away:hover,#stage.line-focus-active .person.line-away:focus-visible{opacity:.68!important;filter:none}
+#stage.line-focus-active .edges :is(path,circle).line-away{opacity:.085!important;filter:none}
+#stage.line-focus-active .edges path.line-member{opacity:1!important;stroke-width:5.2;filter:drop-shadow(0 0 3px #ffd99865)}
+#stage.line-focus-active .edges circle.line-member{opacity:1!important}
+#stage.line-focus-active :is(.stage-label,.line-label,.group,.group-photo,.heraldic-card){opacity:.22}
+#mapKey rect.line-away{opacity:.12!important}
+#mapKey rect.line-member{opacity:.98!important}
+#line-selection{position:absolute;z-index:16;left:16px;bottom:72px;max-width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid #d5bc8c80;border-radius:12px;padding:8px 10px;background:#133e3bea;color:#fff4d8;box-shadow:0 6px 25px #081c1c55;font-size:12px;backdrop-filter:blur(8px)}
+#line-selection[hidden]{display:none!important}
+#line-selection strong{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;max-width:min(240px,55vw);white-space:nowrap;display:block}
+#line-selection small{display:block;color:#e0cba3;font-size:11px;margin-top:3px}
+#line-selection button{font:inherit;font-weight:650;min-height:33px;padding:6px 11px;background:#fff2d515;color:#fff4d8;border:1px solid #d5bc8c70;border-radius:8px;cursor:pointer;white-space:nowrap}
+#line-selection button:hover,#line-selection button:focus-visible{background:#fff2d52e}
+@media(max-width:700px){#line-selection{left:8px;right:8px;bottom:62px;max-width:none;gap:5px;padding:7px;align-items:center}#line-selection>div{flex:1 0 100%;min-width:0}#line-selection strong{max-width:100%;font-size:12px}#line-selection button{min-height:38px;flex:1;padding:6px 5px}}
 </style></head><body>
 <div class="nav"><div class="wrap navrow"><div class="brand"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10M12 16l-7-5M12 14l7-6M5 11V5M19 8V3M12 10V3"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="3" r="2"/><circle cx="12" cy="3" r="2"/></svg></div><span>Семейный архив</span></div><div class="tabs"><button class="tab active" data-tab="tree"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg><span>Древо</span></button><button class="tab" data-tab="summary"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Хроника</span></button><button class="tab" data-tab="gallery"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>Фото и документы</span></button></div></div></div>
 <main class="wrap"><header class="hero"><div><div class="eyebrow">2 января 2027 · исследование продолжается</div><h1>История нашей семьи</h1><p>Одиннадцать поколений в семейных фотографиях, воспоминаниях и документах.</p></div><div class="stats"><div class="stat"><b>11</b><span>поколений*</span></div><div class="stat"><b>77</b><span>человек</span></div><div class="stat"><b>50</b><span>фото и документов</span></div></div></header>
@@ -308,11 +327,40 @@ function countryFlag(p){const c=p.country;if(!c?.code||!FLAG_ART[c.code])return 
 function countryProfile(p){const c=p.country||{};return '<div class="geo-profile">'+countryFlag(p)+'<span>'+(c.code?esc(COUNTRY_NAMES[c.code])+(c.approx?' · уточняется':''):'Страна не установлена')+'</span>'+((c.other||[]).filter(k=>FLAG_ART[k]).map(k=>'<span class="country-flag" title="'+esc(COUNTRY_NAMES[k])+'">'+flagIcon(k,COUNTRY_NAMES[k])+'</span>').join(''))+'</div><p class="geo-detail">'+esc(c.basis||'Место рождения или проживания неизвестно.')+'</p>'}
 
 let diagramOffset=2470, diagramX=5900;
+
+const lineageRelations=new Map(),lineageParents=new Map(),lineageChildren=new Map(),lineageSpouses=new Map();
+let lineageDrawing=[],lineageSelected=null,lineageState=null;
+const lineKey=(a,b)=>[a,b].sort().join('|');
+function rememberLine(a,b,type='parent',uncertain=false){
+ if(a===b||!lookup[a]||!lookup[b])return null;
+ const key=lineKey(a,b),old=lineageRelations.get(key);
+ if(old){if(old.type==='parent'&&type!=='parent')return key;if(old.type===type){old.uncertain=old.uncertain&&uncertain;return key}}
+ lineageRelations.set(key,{a,b,type,uncertain});
+ const push=(m,k,v)=>{if(!m.has(k))m.set(k,new Set);m.get(k).add(v)};
+ if(type==='parent'){push(lineageParents,b,a);push(lineageChildren,a,b)}
+ if(type==='spouse'){push(lineageSpouses,a,b);push(lineageSpouses,b,a)}
+ return key;
+}
+function pairKeys(pairs){return pairs.map(([a,b,type='parent',uncertain=false])=>rememberLine(a,b,type,uncertain)).filter(Boolean)}
+function taggedLine(keys,fn){const old=lineageDrawing;lineageDrawing=keys;try{return fn()}finally{lineageDrawing=old}}
+function linePairs(pairs,fn){return taggedLine(pairKeys(pairs),fn)}
+function tagRendered(el){if(lineageDrawing.length)el.dataset.lineKeys=lineageDrawing.join(' ')}
+function lineParent(a,b,uncertain=false){return [a,b,'parent',uncertain]}
+function lineSpouse(a,b,uncertain=false){return [a,b,'spouse',uncertain]}
+function inferBusParents(x,startY,ids){
+ const exact=people.filter(p=>Math.abs(p.y+p.h-diagramOffset-startY)<.51&&Math.abs(cx(p.id)-x)<.51);
+ if(exact.length)return exact.map(p=>p.id);
+ // A bus from the space between spouses: only use known adjacent family members.
+ const row=people.filter(p=>Math.abs(cy(p.id)-startY)<.51&&(p.rel.some(id=>ids.includes(id))||ids.some(id=>lookup[id].rel.includes(p.id))));
+ const left=row.filter(p=>p.x+p.w<=x+.51).sort((a,b)=>(b.x+b.w)-(a.x+a.w))[0],right=row.filter(p=>p.x>=x-.51).sort((a,b)=>a.x-b.x)[0];
+ if(left&&right&&Math.abs((left.x+left.w+right.x)/2-x)<12&&right.x-left.x-left.w<150)return [left.id,right.id];
+ return row.filter(p=>Math.abs(cx(p.id)-x)<.51).map(p=>p.id);
+}
 function svgColor(color){const m=color.match(/^var\((--[^)]+)\)$/);return m?(getComputedStyle(stage).getPropertyValue(m[1]).trim()||color):color}
-function edge(d,color,dashed=false,union=false){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.dataset.familyDrawing=drawingScope;e.setAttribute('d',d);e.setAttribute('transform','translate('+diagramX+' '+diagramOffset+')');e.setAttribute('stroke',svgColor(color));e.style.stroke=color;if(dashed)e.classList.add('dashed');if(union)e.classList.add('union');$('#edges').append(e)}
+function edge(d,color,dashed=false,union=false){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.dataset.familyDrawing=drawingScope;tagRendered(e);e.setAttribute('d',d);e.setAttribute('transform','translate('+diagramX+' '+diagramOffset+')');e.setAttribute('stroke',svgColor(color));e.style.stroke=color;if(dashed)e.classList.add('dashed');if(union)e.classList.add('union');$('#edges').append(e)}
 function rounded(points,r=12){let d='M'+points[0].join(' ');for(let i=1;i<points.length-1;i++){const a=points[i-1],b=points[i],c=points[i+1];let ab=Math.hypot(b[0]-a[0],b[1]-a[1]),bc=Math.hypot(c[0]-b[0],c[1]-b[1]);if(!ab||!bc)continue;let z=Math.min(r,ab/2,bc/2),p=[b[0]+(a[0]-b[0])*z/ab,b[1]+(a[1]-b[1])*z/ab],q=[b[0]+(c[0]-b[0])*z/bc,b[1]+(c[1]-b[1])*z/bc];d+=' L'+p.join(' ')+' Q'+b.join(' ')+' '+q.join(' ')}return d+' L'+points[points.length-1].join(' ')}
 function route(points,color,dashed=false){edge(rounded(points),color,dashed)}
-function dot(x,y,color,r=4){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.dataset.familyDrawing=drawingScope;c.setAttribute('cx',x+diagramX);c.setAttribute('cy',y+diagramOffset);c.setAttribute('r',r);c.setAttribute('fill',svgColor(color));c.style.fill=color;$('#edges').append(c)}
+function dot(x,y,color,r=4){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.dataset.familyDrawing=drawingScope;tagRendered(c);c.setAttribute('cx',x+diagramX);c.setAttribute('cy',y+diagramOffset);c.setAttribute('r',r);c.setAttribute('fill',svgColor(color));c.style.fill=color;$('#edges').append(c)}
 function union(x1,x2,y,dashed=false){edge('M'+x1+' '+y+' H'+x2,'var(--gold)',dashed,true);dot((x1+x2)/2,y,'var(--gold)',4)}
 function label(x,y,t,color,cls='stage-label'){y+=diagramOffset;let a=document.createElement('span');a.className=cls;a.dataset.familyDrawing=drawingScope;a.style.cssText='left:'+(x+diagramX)+'px;top:'+y+'px;color:'+color;a.textContent=t;stage.append(a)}
 function group(x,y,w,h,caption,k,px,py,pw,ph){y+=diagramOffset;py+=diagramOffset;let a=document.createElement('div');a.className='group';a.dataset.familyDrawing=drawingScope;a.style.cssText='left:'+(x+diagramX)+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';a.innerHTML='<span class="caption">'+esc(caption)+'</span>';stage.append(a);let b=document.createElement('button');b.className='group-photo';b.dataset.familyDrawing=drawingScope;b.style.cssText='left:'+(px+diagramX)+'px;top:'+py+'px;width:'+pw+'px;height:'+ph+'px';b.setAttribute('aria-label','Открыть фотографию '+photos[k].title);b.innerHTML=imageFrame(k,pw-16,ph-16);b.onclick=()=>openPhoto(k);stage.append(b)}
@@ -321,18 +369,26 @@ const B='var(--blue)',G='var(--green)',O='var(--gold)',I='var(--ink)';
 diagramOffset=2470;
 // Coordinate-based routing keeps every group under the corresponding parent, with a single shared bus.
 const cx=id=>{const p=lookup[id];return p.x+p.w/2},yt=id=>lookup[id].y-diagramOffset,yb=id=>yt(id)+lookup[id].h,cy=id=>yt(id)+lookup[id].h/2;
-function down(a,b,color=B,dashed=false){const x=cx(a),xx=cx(b),y=yb(a),yy=yt(b),mid=(y+yy)/2;route([[x,y],[x,mid],[xx,mid],[xx,yy]],color,dashed)}
-function bus(x,startY,ids,level,color=B,dashed=false){const xs=ids.map(cx),min=Math.min(x,...xs),max=Math.max(x,...xs);route([[x,startY],[x,level]],color,dashed);if(max>min)route([[min,level],[max,level]],color,dashed);for(const id of ids){const q=cx(id);route([[q,level],[q,yt(id)]],color,dashed);if(q!==min&&q!==max)dot(q,level,color,3)}}
-function spouses(a,b,dashed=false){const l=lookup[a],r=lookup[b];union(l.x+l.w,r.x,cy(a),dashed)}
+function down(a,b,color=B,dashed=false){const x=cx(a),xx=cx(b),y=yb(a),yy=yt(b),mid=(y+yy)/2;linePairs([lineParent(a,b,dashed)],()=>route([[x,y],[x,mid],[xx,mid],[xx,yy]],color,dashed))}
+function bus(x,startY,ids,level,color=B,dashed=false){
+ const parents=inferBusParents(x,startY,ids),byChild=new Map(ids.map(id=>[id,pairKeys(parents.filter(p=>parents.length===1||lookup[p].rel.includes(id)||lookup[id].rel.includes(p)).map(p=>lineParent(p,id,dashed)))])),all=[...byChild.values()].flat();
+ const xs=ids.map(cx),min=Math.min(x,...xs),max=Math.max(x,...xs);
+ taggedLine(all,()=>route([[x,startY],[x,level]],color,dashed));
+ // Split the shared horizontal bus into adjacent segments so unrelated siblings' arms fade.
+ const points=[...new Set([x,...xs])].sort((a,b)=>a-b);
+ for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],keys=ids.filter(id=>cx(id)<=a&&x>=b||cx(id)>=b&&x<=a).flatMap(id=>byChild.get(id));taggedLine(keys,()=>route([[a,level],[b,level]],color,dashed))}
+ for(const id of ids){const q=cx(id);taggedLine(byChild.get(id),()=>{route([[q,level],[q,yt(id)]],color,dashed);if(q!==min&&q!==max)dot(q,level,color,3)})}
+}
+function spouses(a,b,dashed=false){const l=lookup[a],r=lookup[b];linePairs([lineSpouse(a,b,dashed)],()=>union(l.x+l.w,r.x,cy(a),dashed))}
 down('benedykt_b','jerzy_piotr_b',B,false);
 // Серая пунктирная ветвь: реконструкция, не архивное подтверждение.
 const R='#a7b0b2';
-function reconSpouses(a,b){const l=lookup[a],r=lookup[b];route([[l.x+l.w,cy(a)],[r.x,cy(b)]],R,true)}
+function reconSpouses(a,b){const l=lookup[a],r=lookup[b];linePairs([lineSpouse(a,b,true)],()=>route([[l.x+l.w,cy(a)],[r.x,cy(b)]],R,true))}
 reconSpouses('recon_konstanty','recon_anna_z');down('recon_konstanty','benedykt_b',R,true);
 reconSpouses('recon_obrynska','benedykt_b');reconSpouses('benedykt_b','recon_eufemia');
 const reconLevel=(yb('benedykt_b')+yt('recon_mikolaj'))/2;
-route([[cx('benedykt_b'),reconLevel],[cx('recon_mikolaj'),reconLevel],[cx('recon_mikolaj'),yt('recon_mikolaj')]],R,true);
-route([[cx('recon_szymon'),reconLevel],[cx('recon_szymon'),yt('recon_szymon')]],R,true);
+linePairs([["benedykt_b","recon_mikolaj","parent",true]],()=>route([[cx('benedykt_b'),reconLevel],[cx('recon_mikolaj'),reconLevel],[cx('recon_mikolaj'),yt('recon_mikolaj')]],R,true));
+linePairs([["benedykt_b","recon_szymon","parent",true]],()=>route([[cx('recon_szymon'),reconLevel],[cx('recon_szymon'),yt('recon_szymon')]],R,true));
 reconSpouses('recon_katarzyna','recon_mikolaj');reconSpouses('recon_mikolaj','recon_marianna');
 
 // Дополнительные боковые семьи Миколая; все связи остаются черновыми.
@@ -373,7 +429,7 @@ label(-1510,-942,'Булгаковы · XVII век',O);label(-1750,-742,'Род
 label(-1400,-554,'Завещание 1746',B,'line-label');label(-1400,-372,'Купчая 1762',B,'line-label');
 const arm=heraldicCard();arm.dataset.familyDrawing='bulg';arm.style.left=(diagramX-1270)+'px';arm.style.top='1945px';stage.append(arm);
 spouses('felician_b','marianna_k_b');const unionFel=(lookup.felician_b.x+lookup.felician_b.w+lookup.marianna_k_b.x)/2;
-route([[unionFel,cy('felician_b')],[unionFel,19],[cx('jan_fel_b'),19],[cx('jan_fel_b'),yt('jan_fel_b')]],B);route([[cx('jan_fel_b'),19],[cx('ch_jan_other'),19],[cx('ch_jan_other'),yt('ch_jan_other')]],R,true);
+linePairs([lineParent('felician_b','jan_fel_b'),lineParent('marianna_k_b','jan_fel_b'),lineParent('felician_b','ch_jan_other',true)],()=>route([[unionFel,cy('felician_b')],[unionFel,19],[cx('jan_fel_b'),19]],B));linePairs([lineParent('felician_b','jan_fel_b'),lineParent('marianna_k_b','jan_fel_b')],()=>route([[cx('jan_fel_b'),19],[cx('jan_fel_b'),yt('jan_fel_b')]],B));linePairs([["felician_b","ch_jan_other","parent",true]],()=>route([[cx('jan_fel_b'),19],[cx('ch_jan_other'),19],[cx('ch_jan_other'),yt('ch_jan_other')]],R,true));
 down('felician_b','lavrentiy_b');label(-1510,-182,'Булгаковы · XVIII век',B);
 label(-1510,8,'Булгаковы · старшие поколения',B);spouses('lavrentiy_b','iustina_b');
 bus(cx('lavrentiy_b'),yb('lavrentiy_b'),['anton_lav_b','yakov_lav_b','grigory_lav_b','vasily_lav_b','pavel_lavrentiev_b'],197);
@@ -383,45 +439,45 @@ spouses('pavel_lavrentiev_b','alexandra_ivanovna_b');
 const unionPavel=(lookup.pavel_lavrentiev_b.x+lookup.pavel_lavrentiev_b.w+lookup.alexandra_ivanovna_b.x)/2;
 bus(unionPavel,cy('pavel_lavrentiev_b'),['nikodim_b','porfiry_b','fyodor_b'],417);
 label(-290,385,'Метрики 1864 и 1866',B,'line-label');
-route([[unionPavel,417],[cx('feodosiy_b'),417],[cx('feodosiy_b'),yt('feodosiy_b')]],O,true);
+linePairs([["pavel_lavrentiev_b","feodosiy_b","parent",true]],()=>route([[unionPavel,417],[cx('feodosiy_b'),417],[cx('feodosiy_b'),yt('feodosiy_b')]],O,true));
 label(-650,431,'Возможный брат',O,'line-label');
 // Children from earlier and collateral marriages are kept in the same generation, below their documented fathers.
 bus(cx('yakov_lav_b'),yb('yakov_lav_b'),['iosif_yakov_b','onufriy_yakov_b'],410);
 bus(cx('grigory_lav_b'),yb('grigory_lav_b'),['ksaveriy_grig_b','avgustin_grig_b'],410);
 bus(cx('vasily_lav_b'),yb('vasily_lav_b'),['lavrentiy_vas_b'],410);
-route([[cx('vasily_lav_b'),410],[cx('bulakh_pavel_v'),410],[cx('bulakh_pavel_v'),yt('bulakh_pavel_v')]],O,true);
+linePairs([["vasily_lav_b","bulakh_pavel_v","parent",true]],()=>route([[cx('vasily_lav_b'),410],[cx('bulakh_pavel_v'),410],[cx('bulakh_pavel_v'),yt('bulakh_pavel_v')]],O,true));
 bus(cx('pavel_lavrentiev_b'),yb('pavel_lavrentiev_b'),['anton_pavel_b'],386);
 label(-2245,431,'Дети Якова · 1858',B,'line-label');label(-1795,431,'Дети Григория · 1858',B,'line-label');label(-1125,431,'Сын Василия · 1858',B,'line-label');label(-895,431,'Первый брак Павла',B,'line-label');label(-1345,431,'Ветвь Булах',O,'line-label');
 label(40,620,'Булгаковы',B);drawingScope='kriv';label(925,414,'Кривошеины',G);label(2010,414,'Логиновы',G);label(2010,198,'Мишины · родители Анны',O);
 group(1605,636,885,180,'Супруги · фото 1936 года','pair1936',1950,652,230,144);
 drawingScope='bulg';group(1230,890,780,190,'Эрнст и Галина · семейная пара','pair',1510,909,167,141);
-union(230,252,736);
-route([[241,736],[241,846],[110,846],[110,925]],B);
-route([[241,846],[300,846],[300,925]],B);route([[300,846],[680,846],[680,925]],B);route([[680,846],[1370,846],[1370,925]],B);
-dot(241,846,B);dot(300,846,B);dot(680,846,B);union(10,30,991);union(390,410,991);route([[110,1057],[110,1090],[135,1090],[135,1125]],B);route([[135,1090],[615,1090],[615,1125]],B);dot(135,1090,B);route([[680,1057],[680,1076],[825.5,1076],[825.5,1125]],B);union(240,270,1191);route([[255,1191],[255,1290]],B);
-drawingScope='kriv';union(1120,1145,526);drawingScope='bulg';
-union(230,252,526);route([[241,526],[241,606],[135,606],[135,670]],B);route([[70,592],[70,610],[-332.5,610],[-332.5,670]],B);route([[-112.5,610],[-112.5,670]],B);dot(-112.5,610,B);label(40,635,'Родители подтверждены метрикой',B,'line-label');label(-430,635,'Дочери Фёдора · перепись 1897',B,'line-label');
+linePairs([["savva","savva_sp","spouse",false]],()=>union(230,252,736));
+linePairs([["savva","alla","parent",false],["savva","emma","parent",false],["savva","edgar","parent",false],["savva","ernst","parent",false],["savva_sp","ernst","parent",false]],()=>route([[241,736],[241,846]],B));linePairs([["savva","alla","parent",false]],()=>route([[241,846],[110,846],[110,925]],B));
+linePairs([["savva","emma","parent",false],["savva","edgar","parent",false],["savva","ernst","parent",false],["savva_sp","ernst","parent",false]],()=>route([[241,846],[300,846]],B));linePairs([["savva","emma","parent",false]],()=>route([[300,846],[300,925]],B));linePairs([["savva","edgar","parent",false],["savva","ernst","parent",false],["savva_sp","ernst","parent",false]],()=>route([[300,846],[680,846]],B));linePairs([["savva","edgar","parent",false]],()=>route([[680,846],[680,925]],B));linePairs([["savva","ernst","parent",false],["savva_sp","ernst","parent",false]],()=>route([[680,846],[1370,846],[1370,925]],B));
+linePairs([["savva","alla","parent",false],["savva","emma","parent",false],["savva","edgar","parent",false],["savva","ernst","parent",false]],()=>dot(241,846,B));linePairs([["savva","emma","parent",false],["savva","edgar","parent",false],["savva","ernst","parent",false]],()=>dot(300,846,B));linePairs([["savva","edgar","parent",false],["savva","ernst","parent",false]],()=>dot(680,846,B));linePairs([["alla_sp","alla","spouse",false]],()=>union(10,30,991));linePairs([["emma","emma_sp","spouse",false]],()=>union(390,410,991));linePairs([["alla","alla_son","parent",false],["alla","valentin","parent",false]],()=>route([[110,1057],[110,1090],[135,1090]],B));linePairs([["alla","alla_son","parent",false]],()=>route([[135,1090],[135,1125]],B));linePairs([["alla","valentin","parent",false]],()=>route([[135,1090],[615,1090],[615,1125]],B));linePairs([["alla","alla_son","parent",false],["alla","valentin","parent",false]],()=>dot(135,1090,B));linePairs([["edgar","tatiana","parent",false]],()=>route([[680,1057],[680,1076],[825.5,1076],[825.5,1125]],B));linePairs([["alla_son","alla_son_sp","spouse",false]],()=>union(240,270,1191));linePairs([["alla_son","alla_grandson","parent",false],["alla_son_sp","alla_grandson","parent",false]],()=>route([[255,1191],[255,1290]],B));
+drawingScope='kriv';linePairs([["fyodor","marfa","spouse",false]],()=>union(1120,1145,526));drawingScope='bulg';
+linePairs([["fyodor_b","anna_b","spouse",false]],()=>union(230,252,526));linePairs([["fyodor_b","savva","parent",false],["anna_b","savva","parent",false]],()=>route([[241,526],[241,606],[135,606],[135,670]],B));linePairs([["fyodor_b","nadezhda_b","parent",false],["fyodor_b","anastasia_b","parent",false],["anna_b","nadezhda_b","parent",false],["anna_b","anastasia_b","parent",false]],()=>route([[70,592],[70,610],[-112.5,610]],B));linePairs([["fyodor_b","nadezhda_b","parent",false],["anna_b","nadezhda_b","parent",false]],()=>route([[-112.5,610],[-332.5,610],[-332.5,670]],B));linePairs([["fyodor_b","anastasia_b","parent",false],["anna_b","anastasia_b","parent",false]],()=>route([[-112.5,610],[-112.5,670]],B));linePairs([["fyodor_b","nadezhda_b","parent",false],["fyodor_b","anastasia_b","parent",false],["anna_b","nadezhda_b","parent",false],["anna_b","anastasia_b","parent",false]],()=>dot(-112.5,610,B));label(40,635,'Родители подтверждены метрикой',B,'line-label');label(-430,635,'Дочери Фёдора · перепись 1897',B,'line-label');
 
 drawingScope='kriv';label(1380,414,'Возможные родственники Мавры',O);route([[1255,460],[1255,390],[1887.5,390],[1887.5,460]],O,true);route([[1477.5,390],[1477.5,460]],O,true);route([[1682.5,390],[1682.5,460]],O,true);
 // The green union reads as both parents confirmed; Klavdia's separate line comes only from Fyodor.
-route([[1132.5,526],[1132.5,624],[575,624],[575,670]],G);route([[805,624],[805,670]],G);route([[1132.5,624],[1495,624],[1495,670]],G);route([[1495,624],[1750,624],[1750,670]],G);dot(1132.5,624,G);dot(805,624,G);dot(1495,624,G);
-route([[1022.5,592],[1022.5,603],[1032.5,603],[1032.5,670]],G);label(930,640,'Отец подтверждён',G,'line-label');
-route([[1132.5,608],[1255,608],[1255,670]],O,true);label(1160,640,'Родство уточняется',O,'line-label');
-union(2210,2232,301,true);route([[2221,301],[2221,392],[2342,392],[2342,460]],O,true);label(2234,375,'имя и фамилия уточняются',O,'line-label');
-union(2210,2232,526,true);route([[2221,526],[2221,613],[2350,613],[2350,670]],G);
-edge('M1870 736 H2230',O,false,true);route([[2065,816],[2065,855],[1845,855],[1845,925]],G);route([[2065,855],[2225,855],[2225,925]],G);dot(2065,855,G);
-drawingScope='bulg';edge('M1490 991 H1705',O,false,true);route([[1530,1080],[1530,1125]],B);drawingScope='kriv-only';down('galina','raisa',B);drawingScope='shared';
-route([[1530,1257],[1530,1290]],B);
+linePairs([["fyodor","alex1898","parent",false],["fyodor","tim","parent",false],["fyodor","elizaveta","parent",false],["fyodor","alex","parent",false],["marfa","alex1898","parent",false],["marfa","tim","parent",false],["marfa","elizaveta","parent",false],["marfa","alex","parent",false]],()=>route([[1132.5,526],[1132.5,624]],G));linePairs([["fyodor","alex1898","parent",false],["fyodor","tim","parent",false],["marfa","alex1898","parent",false],["marfa","tim","parent",false]],()=>route([[1132.5,624],[805,624]],G));linePairs([["fyodor","alex1898","parent",false],["marfa","alex1898","parent",false]],()=>route([[805,624],[575,624],[575,670]],G));linePairs([["fyodor","tim","parent",false],["marfa","tim","parent",false]],()=>route([[805,624],[805,670]],G));linePairs([["fyodor","elizaveta","parent",false],["fyodor","alex","parent",false],["marfa","elizaveta","parent",false],["marfa","alex","parent",false]],()=>route([[1132.5,624],[1495,624]],G));linePairs([["fyodor","elizaveta","parent",false],["marfa","elizaveta","parent",false]],()=>route([[1495,624],[1495,670]],G));linePairs([["fyodor","alex","parent",false],["marfa","alex","parent",false]],()=>route([[1495,624],[1750,624],[1750,670]],G));linePairs([["fyodor","alex1898","parent",false],["fyodor","tim","parent",false],["fyodor","elizaveta","parent",false],["fyodor","alex","parent",false],["marfa","alex1898","parent",false],["marfa","tim","parent",false],["marfa","elizaveta","parent",false],["marfa","alex","parent",false]],()=>dot(1132.5,624,G));linePairs([["fyodor","tim","parent",false],["marfa","tim","parent",false]],()=>dot(805,624,G));linePairs([["fyodor","alex","parent",false],["fyodor","elizaveta","parent",false],["marfa","alex","parent",false],["marfa","elizaveta","parent",false]],()=>dot(1495,624,G));
+linePairs([["fyodor","klavdia","parent",false]],()=>route([[1022.5,592],[1022.5,603],[1032.5,603],[1032.5,670]],G));label(930,640,'Отец подтверждён',G,'line-label');
+linePairs([["fyodor","agrippina","association",true]],()=>route([[1132.5,608],[1255,608],[1255,670]],O,true));label(1160,640,'Родство уточняется',O,'line-label');
+linePairs([["makar","maria","spouse",true]],()=>union(2210,2232,301,true));linePairs([["makar","anna","parent",true],["maria","anna","parent",true]],()=>route([[2221,301],[2221,392],[2342,392],[2342,460]],O,true));label(2234,375,'имя и фамилия уточняются',O,'line-label');
+linePairs([["loginov","anna","spouse",true]],()=>union(2210,2232,526,true));linePairs([["loginov","vera","parent",true],["anna","vera","parent",true]],()=>route([[2221,526],[2221,613],[2350,613],[2350,670]],G));
+linePairs([["alex","vera","spouse",false]],()=>edge('M1870 736 H2230',O,false,true));linePairs([["alex","galina","parent",false],["alex","yuri","parent",false],["vera","galina","parent",false],["vera","yuri","parent",false]],()=>route([[2065,816],[2065,855]],G));linePairs([["alex","galina","parent",false],["vera","galina","parent",false]],()=>route([[2065,855],[1845,855],[1845,925]],G));linePairs([["alex","yuri","parent",false],["vera","yuri","parent",false]],()=>route([[2065,855],[2225,855],[2225,925]],G));linePairs([["alex","galina","parent",false],["alex","yuri","parent",false],["vera","galina","parent",false],["vera","yuri","parent",false]],()=>dot(2065,855,G));
+drawingScope='bulg';linePairs([["ernst","galina","spouse",false]],()=>edge('M1490 991 H1705',O,false,true));linePairs([["ernst","raisa","parent",false],["galina","raisa","parent",false]],()=>route([[1530,1080],[1530,1125]],B));drawingScope='kriv-only';down('galina','raisa',B);drawingScope='shared';
+linePairs([["raisa","kirill","parent",false]],()=>route([[1530,1257],[1530,1290]],B));
 const P='var(--paternal)';drawingScope='mark';label(1770,1094,'Марковы · отцовская ветвь',P);
-route([[1920,1257],[1920,1274],[1664,1274],[1664,1345],[1650,1345]],P);route([[1920,1274],[2055,1274],[2055,1290]],P);route([[1825,1274],[1825,1290]],P);dot(1920,1274,P);dot(1825,1274,P);
+linePairs([["markov_alexander","kirill","parent",false],["markov_alexander","markov_vova","parent",false],["markov_alexander","markov_lesha","parent",false]],()=>route([[1920,1257],[1920,1274]],P));linePairs([["markov_alexander","kirill","parent",false],["markov_alexander","markov_vova","parent",false]],()=>route([[1920,1274],[1825,1274]],P));linePairs([["markov_alexander","kirill","parent",false]],()=>route([[1825,1274],[1664,1274],[1664,1345],[1650,1345]],P));linePairs([["markov_alexander","markov_lesha","parent",false]],()=>route([[1920,1274],[2055,1274],[2055,1290]],P));linePairs([["markov_alexander","markov_vova","parent",false]],()=>route([[1825,1274],[1825,1290]],P));linePairs([["markov_alexander","kirill","parent",false],["markov_alexander","markov_vova","parent",false],["markov_alexander","markov_lesha","parent",false]],()=>dot(1920,1274,P));linePairs([["markov_alexander","markov_vova","parent",false]],()=>dot(1825,1274,P));
 drawingScope='kriv';label(770,8,'Кривошеины · возможные предки',O);
-union(980,1005,111,true);route([[992.5,111],[992.5,204],[1022.5,204],[1022.5,235]],O,true);
-route([[1022.5,367],[1022.5,414],[795,414],[795,460]],O,true);
-route([[1022.5,414],[1022.5,460]],O,true);dot(1022.5,414,O);label(1037,395,'предполагаемый отец',O,'line-label');
+linePairs([["nikolai","mavra_e","spouse",true]],()=>union(980,1005,111,true));linePairs([["nikolai","anisim","parent",true],["mavra_e","anisim","parent",true]],()=>route([[992.5,111],[992.5,204],[1022.5,204],[1022.5,235]],O,true));
+linePairs([["anisim","petr","parent",true],["anisim","fyodor","parent",true]],()=>route([[1022.5,367],[1022.5,414],[795,414],[795,460]],O,true));
+linePairs([["anisim","fyodor","parent",true]],()=>route([[1022.5,414],[1022.5,460]],O,true));linePairs([["anisim","petr","parent",true],["anisim","fyodor","parent",true]],()=>dot(1022.5,414,O));label(1037,395,'предполагаемый отец',O,'line-label');
 
 drawingScope='bulg';
 // Боковая ветвь Булах, продолжение по вертикали.
-for(const [from,to] of [['bulakh_pavel_v','bulakh_stepan'],['bulakh_stepan','bulakh_daughter'],['bulakh_daughter','bulakh_next'],['bulakh_next','bulakh_descendants']]){const a=lookup[from],b=lookup[to],x=a.x+a.w/2;route([[x,a.y+a.h-diagramOffset],[x,b.y-diagramOffset]],O,true)}
+for(const [from,to] of [['bulakh_pavel_v','bulakh_stepan'],['bulakh_stepan','bulakh_daughter'],['bulakh_daughter','bulakh_next'],['bulakh_next','bulakh_descendants']]){const a=lookup[from],b=lookup[to],x=a.x+a.w/2;linePairs([lineParent(from,to,true)],()=>route([[x,a.y+a.h-diagramOffset],[x,b.y-diagramOffset]],O,true))}
 
 // Отдельный блок документальных зацепок Хоровца, родство с основным родом не предполагается автоматически.
 down("ch_andrzej","ch_kazimierz",R,true);
@@ -470,7 +526,7 @@ reconSpouses("astra_trojan","astra_justina");
 reconSpouses("astra_katarzyna","astra_jan_teodor");
 reconSpouses("astra_jan_teodor","astra_joanna");
 // Второй брак Трояна: связь с Гальшкой проведена за нижней кромкой карточек.
-route([[cx('astra_trojan'),yb('astra_trojan')],[cx('astra_trojan'),1520-diagramOffset],[cx('astra_halszka'),1520-diagramOffset],[cx('astra_halszka'),yb('astra_halszka')]],R,true);
+linePairs([["astra_trojan","astra_halszka","spouse",true]],()=>route([[cx('astra_trojan'),yb('astra_trojan')],[cx('astra_trojan'),1520-diagramOffset],[cx('astra_halszka'),1520-diagramOffset],[cx('astra_halszka'),yb('astra_halszka')]],R,true));
 bus((lookup.astra_katarzyna.x+lookup.astra_katarzyna.w+lookup.astra_jan_teodor.x)/2,cy('astra_jan_teodor'),['anna_wojn_b','astra_jozef','astra_barbara','astra_marcjanna'],1720-diagramOffset,R,true);
 bus((lookup.astra_jan_teodor.x+lookup.astra_jan_teodor.w+lookup.astra_joanna.x)/2,cy('astra_jan_teodor'),['astra_benedykta','astra_scholastyka'],1737-diagramOffset,R,true);
 label(-1035,1698-diagramOffset,'Дети Катажины и Яна',R,'line-label');
@@ -479,10 +535,10 @@ label(-700,755-diagramOffset,'Тождество с Василем не дока
 label(-1035,575-diagramOffset,"ВОЙНИЛОВИЧИ · кровное родство с Кириллом уточняется",R);
 label(1150,1325-diagramOffset,"БУЛГАКИ · Бенедикт II (1729), отдельная семья",R);
 label(2200,1325-diagramOffset,"БУЛГАКИ · Бенедикт III (1766), отдельная семья",R);
-route([[cx('astra_vasko'),yt('astra_vasko')],[cx('astra_vasko'),590-diagramOffset],[cx('voy_alex'),590-diagramOffset],[cx('voy_alex'),yt('voy_alex')]],R,true);
-route([[cx('voy_mat'),590-diagramOffset],[cx('voy_mat'),yt('voy_mat')]],R,true);
-route([[cx('voy_stec'),590-diagramOffset],[cx('voy_stec'),yt('voy_stec')]],R,true);
-route([[cx('voy_olex'),590-diagramOffset],[cx('voy_olex'),yt('voy_olex')]],R,true);
+linePairs([["astra_vasko","voy_mat","sibling",true],["astra_vasko","voy_stec","sibling",true],["astra_vasko","voy_olex","sibling",true],["astra_vasko","voy_alex","sibling",true]],()=>route([[cx('astra_vasko'),yt('astra_vasko')],[cx('astra_vasko'),590-diagramOffset],[cx('voy_alex'),590-diagramOffset],[cx('voy_alex'),yt('voy_alex')]],R,true));
+linePairs([["astra_vasko","voy_mat","sibling",true]],()=>route([[cx('voy_mat'),590-diagramOffset],[cx('voy_mat'),yt('voy_mat')]],R,true));
+linePairs([["astra_vasko","voy_stec","sibling",true]],()=>route([[cx('voy_stec'),590-diagramOffset],[cx('voy_stec'),yt('voy_stec')]],R,true));
+linePairs([["astra_vasko","voy_olex","sibling",true]],()=>route([[cx('voy_olex'),590-diagramOffset],[cx('voy_olex'),yt('voy_olex')]],R,true));
 label(-700,555-diagramOffset,'Пять братьев · документы 1473–1489',R);
 down("voy_stec","voy_semenst",R,true);
 down("voy_olex","voy_semeno",R,true);
@@ -516,13 +572,30 @@ reconSpouses('chr_stan','chr_zar');
 reconSpouses('chr_adam','chr_pac');
 bus(-3573.5,cy('chr_adam'),["chr_michkaz","chr_anna","chr_marianna","astra_katarzyna"],(yb('chr_adam')+yt('chr_michkaz'))/2,R,true);
 reconSpouses('chr_anna','chr_raec');
-route([[cx('chr_anna'),yb('chr_anna')],[cx('chr_anna'),1710-diagramOffset],[cx('chr_krysz'),1710-diagramOffset],[cx('chr_krysz'),yb('chr_krysz')]],R,true);
+linePairs([["chr_anna","chr_krysz","spouse",true]],()=>route([[cx('chr_anna'),yb('chr_anna')],[cx('chr_anna'),1710-diagramOffset],[cx('chr_krysz'),1710-diagramOffset],[cx('chr_krysz'),yb('chr_krysz')]],R,true));
 reconSpouses('chr_michkaz','chr_felker');
 bus(-5423.5,cy('chr_michkaz'),["chr_marcjan","chr_janm"],(yb('chr_michkaz')+yt('chr_marcjan'))/2,R,true);
 reconSpouses('chr_marcjan','chr_regina');
 bus(-5423.5,cy('chr_marcjan'),["chr_joachim"],(yb('chr_marcjan')+yt('chr_joachim'))/2,R,true);
 label(-3800,5-diagramOffset,'ХРЕПТОВИЧИ · герб Одровонж, реконструкция XV–XVIII вв.',R);label(-5650,1510-diagramOffset,'Боковая линия к канцлеру Иоахиму',R);
-for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='kirill'?' kirill':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.innerHTML='<span class="familyname kinship">'+esc(p.kinshipShort)+'</span><span class="name">'+esc(htmlName(p))+'</span><span class="date">'+esc(p.dates)+'</span><span class="status">'+esc(p.badge)+'</span><span class="mini'+(p.avatar?'':' initial-mini')+'">'+avatarMarkup(p)+'</span>'+countryFlag(p);b.onclick=()=>{remember();toPerson(p.id,620,true);openPerson(p.id)};stage.append(b)}
+
+function finishLineage(){
+ const edges=[...stage.querySelectorAll('#edges [data-line-keys]')];
+ for(const r of [...lineageRelations.values()]){
+  if(r.type!=='parent')continue;
+  for(const spouse of lineageSpouses.get(r.a)||[]){
+   if(lookup[spouse].y!==lookup[r.a].y)continue;
+   if(!lookup[spouse].rel.includes(r.b)&&!lookup[r.b].rel.includes(spouse))continue;
+   const marriage=lineageRelations.get(lineKey(r.a,spouse));
+   const extra=rememberLine(spouse,r.b,'parent',r.uncertain||marriage.uncertain||lookup[spouse].reconstructed);
+   const main=lineKey(r.a,r.b);
+   for(const el of edges){const keys=el.dataset.lineKeys.split(' ');if(keys.includes(main)&&!keys.includes(extra))el.dataset.lineKeys+=' '+extra}
+  }
+ }
+}
+finishLineage();
+
+for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='kirill'?' kirill':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.innerHTML='<span class="familyname kinship">'+esc(p.kinshipShort)+'</span><span class="name">'+esc(htmlName(p))+'</span><span class="date">'+esc(p.dates)+'</span><span class="status">'+esc(p.badge)+'</span><span class="mini'+(p.avatar?'':' initial-mini')+'">'+avatarMarkup(p)+'</span>'+countryFlag(p);b.setAttribute('aria-pressed','false');b.onclick=()=>toggleLineage(p.id);b.ondblclick=()=>{if(lineageSelected!==p.id)selectLineage(p.id);openPerson(p.id)};stage.append(b)}
 
 // The camera stores the same world coordinates as the original archive.
 const rig=$('#rig'),terrain=$('#terrain'),atlas=$('#tree'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -533,6 +606,8 @@ function icon(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="current
 const expandIcon='M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',shrinkIcon='M10 4v6H4m10-6v6h6m-6 10v-6h6M4 14h6v6';
 const stops=[['chr_jakub','XV век · Хрептовичи'],['chr_joachim','Канцлер Хрептович'],['astra_vasko','XV век · Войниловичи'],['astra_jan_teodor','Войниловичи'],['astra_mikhno','XVI век · Войниловичи'],['astra_benedykt2','Другие Бенедикты'],['ch_kazimierz','Ветви Хоровца'],['ch_stan_v','Виленский хутор'],['ch_michal_w','Верповские'],['recon_harasim','XVI век'],['recon_mikolaj','Реконструкция'],['jerzy_piotr_b','Старшие Булгаки'],['savva','Булгаковы'],['bulakh_pavel_v','Ветвь Булах'],['fyodor','Кривошеины'],['loginov','Логиновы'],['markov_alexander','Марковы'],['kirill','Кирилл']];
 vp.insertAdjacentHTML('beforeend','<nav id="places" class="atlas-ui" aria-label="Перейти к ветви">'+stops.map(([id,name])=>'<button data-go="'+id+'">'+name+'</button>').join('')+'</nav><div class="atlas-ui" id="options"><button id="returnMap" title="Назад" aria-label="Вернуться к предыдущему виду" disabled>'+icon('M10 5 3 12l7 7M3 12h12a6 6 0 0 1 6 6')+'</button><button id="depth" title="Объёмные эффекты">'+icon('M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10')+'3D</button><button id="expandMap" title="Развернуть схему" aria-label="Развернуть схему">'+icon(expandIcon)+'</button></div><div class="atlas-ui" id="mapKey" title="Перейти в эту часть древа"><svg viewBox="0 0 12350 3900" aria-hidden="true">'+people.map(p=>'<rect data-map-id="'+p.id+'" x="'+(p.x+diagramX)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="28" fill="'+(p.reconstructed?'#9da6a8':p.branch==='Булгаковы'?'#9cc6d8':p.branch==='Марковы'?'#e1b5ed':'#a9cfb8')+'" opacity=".65"/>').join('')+'<rect id="bounds" fill="#ffe0a42a" stroke="#ffe0a4" stroke-width="34" rx="50"/></svg></div>');
+
+vp.insertAdjacentHTML('beforeend','<div id="line-selection" class="atlas-ui" hidden><div aria-live="polite"><strong id="line-name"></strong><small id="line-note"></small></div><button id="line-fit" type="button">Линия целиком</button><button id="line-person" type="button">Карточка</button><button id="line-reset" type="button" aria-label="Сбросить подсветку">Сброс ×</button></div>');
 vp.append($('#diagram-controls'));
 $('#diagram-controls').classList.add('atlas-ui');
 vp.tabIndex=0;
@@ -540,6 +615,52 @@ vp.setAttribute('aria-label','Семейное древо. Стрелки пер
 // Fine contours drift more slowly than the family cards.
 terrain.innerHTML='<svg viewBox="0 0 1500 800" preserveAspectRatio="none" fill="none" stroke="#d7cc99" stroke-width=".75">'+Array.from({length:22},(_,i)=>'<path transform="translate('+(-i*9)+' '+(-i*8)+')" d="M-50 610C350 410 35 325 374 219S460 10 930 -80"/><path transform="translate('+(i*10)+' '+(i*9)+')" d="M650 870C800 620 1110 788 1210 515S1410 475 1580 188"/>').join('')+'</svg>';
 const bounds=$('#bounds'),mapKey=$('#mapKey'),goButtons=[...vp.querySelectorAll('[data-go]')],nodes=[...stage.querySelectorAll('.person')];
+
+function shortestLineage(start,end){
+ if(start===end)return [start];
+ const distances=new Map([[start,0]]),previous=new Map(),queue=new Set([start]);
+ const adj=new Map();for(const r of lineageRelations.values()){
+  if(r.type==='association')continue;
+  const w=r.type==='parent'?1:r.type==='sibling'?4:6;
+  for(const [a,b] of [[r.a,r.b],[r.b,r.a]]){if(!adj.has(a))adj.set(a,[]);adj.get(a).push([b,w+(r.uncertain?.7:0)])}
+ }
+ while(queue.size){const cur=[...queue].reduce((a,b)=>distances.get(a)<=distances.get(b)?a:b);queue.delete(cur);
+  if(cur===end){const path=[cur];while(previous.has(path[0]))path.unshift(previous.get(path[0]));return path}
+  for(const [n,c] of adj.get(cur)||[]){const d=distances.get(cur)+c;if(d<(distances.get(n)??Infinity)){distances.set(n,d);previous.set(n,cur);queue.add(n)}}
+ }
+ return null;
+}
+function calculateLineage(id){
+ const members=new Set([id]),links=new Set(),path=shortestLineage(id,'kirill');
+ function connect(a,b){members.add(a);members.add(b);links.add(lineKey(a,b))}
+ function walk(start,map){const seen=new Set(),stack=[start];while(stack.length){const a=stack.pop();if(seen.has(a))continue;seen.add(a);for(const b of map.get(a)||[]){connect(a,b);stack.push(b)}}}
+ walk(id,lineageParents);
+ if(path)for(let i=1;i<path.length;i++)connect(path[i-1],path[i]);
+ else {walk(id,lineageChildren);for(const r of lineageRelations.values()){if(!['spouse','sibling'].includes(r.type)||r.a!==id&&r.b!==id)continue;const other=r.a===id?r.b:r.a;connect(id,other);walk(other,lineageParents);walk(other,lineageChildren)}}
+ // Show existing marriage links only between people already in the highlighted line.
+ for(const a of members)for(const b of lineageSpouses.get(a)||[])if(members.has(b))links.add(lineKey(a,b));
+ const provisional=[...links].some(k=>lineageRelations.get(k)?.uncertain||lineageRelations.get(k)?.type!=='parent');
+ return {members,links,path,provisional};
+}
+function paintLineage(){
+ const active=!!lineageState;stage.classList.toggle('line-focus-active',active);
+ for(const el of nodes){const on=active&&lineageState.members.has(el.dataset.id);el.classList.toggle('line-member',on);el.classList.toggle('line-away',active&&!on);el.classList.toggle('line-picked',el.dataset.id===lineageSelected);el.setAttribute('aria-pressed',String(el.dataset.id===lineageSelected))}
+ for(const e of stage.querySelectorAll('#edges path,#edges circle')){const on=active&&(e.dataset.lineKeys||'').split(' ').some(k=>lineageState.links.has(k));e.classList.toggle('line-member',on);e.classList.toggle('line-away',active&&!on)}
+ for(const e of mapKey.querySelectorAll('[data-map-id]')){const on=active&&lineageState.members.has(e.dataset.mapId);e.classList.toggle('line-member',on);e.classList.toggle('line-away',active&&!on)}
+ $('#line-selection').hidden=!active;
+ if(active){$('#line-name').textContent=lookup[lineageSelected].short;const count=[...lineageState.members].filter(id=>inFamilyScope(lookup[id])).length;$('#line-note').textContent=(lineageState.path?'Родственная линия на древе':'Отдельная линия, связь с Кириллом не установлена')+' · '+count+' чел.'+(lineageState.provisional?' · есть гипотезы/браки':'')}
+}
+function selectLineage(id){if(!lookup[id])return;lineageSelected=id;lineageState=calculateLineage(id);paintLineage()}
+function resetLineage(){lineageSelected=null;lineageState=null;paintLineage()}
+function toggleLineage(id){if(lineageSelected===id)resetLineage();else selectLineage(id)}
+function fitLineage(){
+ if(!lineageState)return;
+ const ps=[...lineageState.members].map(id=>lookup[id]).filter(p=>inFamilyScope(p));if(!ps.length)return;
+ const pad=64,x=Math.min(...ps.map(p=>p.x+diagramX))-pad,y=Math.min(...ps.map(p=>p.y))-pad,right=Math.max(...ps.map(p=>p.x+diagramX+p.w))+pad,bottom=Math.max(...ps.map(p=>p.y+p.h))+pad;
+ remember();overview=false;const k=Math.min((vp.clientWidth-32)/(right-x),Math.max(100,vp.clientHeight-150)/(bottom-y),1.05);fly((x+right)/2,(y+bottom)/2,k,550);
+}
+$('#line-fit').onclick=fitLineage;$('#line-person').onclick=()=>{if(lineageSelected)openPerson(lineageSelected)};$('#line-reset').onclick=resetLineage;
+
 const moving=()=>depthOn&&!reduced.matches;
 function markSpot(id){
  lastSpot=id;
@@ -593,7 +714,7 @@ function toPerson(id,ms=820,behind=false){
 }
 function focusPerson(id){
  if(currentTab!=='tree')selectTab('tree');if(!inFamilyScope(lookup[id]))applyFamilyScope('all',false);
- if(viewMode==='diagram'){remember();toPerson(id,760,true)}
+ if(viewMode==='diagram'){selectLineage(id);remember();toPerson(id,760,true)}
  else if(viewMode==='list'){const el=document.querySelector('[data-list-id="'+id+'"]');if(el)el.closest('details').open=true}
 }
 function startMap(){
@@ -634,10 +755,10 @@ $('#expandMap').onclick=()=>fullMap(!atlas.classList.contains('expanded'));
 $('#returnMap').onclick=()=>{const v=visited.pop();if(!v)return;$('#returnMap').disabled=!visited.length;markSpot(v.id);if(v.all)fit();else{overview=false;fly(v.x,v.y,v.s)}};
 goButtons.forEach(b=>b.onclick=()=>{remember();toPerson(b.dataset.go);b.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced.matches?'instant':'smooth'})});
 mapKey.onclick=e=>{const svg=mapKey.querySelector('svg'),point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const p=point.matrixTransform(svg.getScreenCTM().inverse()),b=scopedBounds();remember();markSpot(null);overview=false;fly(clamp(p.x,b.x,b.x+b.w),clamp(p.y,b.y,b.y+b.h),Math.max(scale,.8))};
-$('#fit').onclick=()=>{remember();fit()};$('#minus').onclick=()=>zoomBy(.81);$('#plus').onclick=()=>zoomBy(1.24);
+$('#fit').onclick=()=>{resetLineage();remember();fit()};$('#minus').onclick=()=>zoomBy(.81);$('#plus').onclick=()=>zoomBy(1.24);
 function showOnMap(id){
  closeDrawer();if(currentTab!=='tree')selectTab('tree');if(viewMode!=='diagram')setView('diagram');
- remember();toPerson(id);vp.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
+ if(!inFamilyScope(lookup[id]))applyFamilyScope('all',false);selectLineage(id);remember();toPerson(id);vp.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'})
 }
 function addMapLink(id){
  const btn=document.createElement('button');btn.id='onMap';btn.textContent='Показать на схеме';
@@ -695,7 +816,7 @@ function renderMobileLine(){const container=$('#mobile-ancestors');container.inn
 renderMobileLine();
 function applyFamilyScope(value,zoom=true){
  if(!['all','bulg','kriv','mark','other'].includes(value))value='all';
- familyScope=value;
+ if(familyScope!==value&&lineageSelected)resetLineage();familyScope=value;
  document.querySelectorAll('[data-scope-choice]').forEach(b=>{const on=b.dataset.scopeChoice===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
  const count=people.filter(p=>inFamilyScope(p)).length;$('#scope-count').textContent=count+' из '+people.length;$('#fit').textContent=value==='all'?'Всё древо':'Вся ветвь';
  nodes.forEach(el=>el.classList.toggle('branch-hidden',!inFamilyScope(lookup[el.dataset.id])));
@@ -724,7 +845,7 @@ function openPhoto(k){activePhoto=k;let p=photos[k];$('#lightbox').classList.add
 function closePhoto(){$('#lightbox').classList.remove('open');if(!$('#overlay').classList.contains('open'))document.body.style.overflow='';activePhoto=null}
 function step(n){if(!activePhoto)return;openPhoto(ordered[(ordered.indexOf(activePhoto)+n+ordered.length)%ordered.length])}
 $('#lightclose').onclick=closePhoto;$('#lightbox').onclick=e=>{if(e.target===$('#lightbox'))closePhoto()};$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activePhoto)closePhoto();else closeDrawer()}if(activePhoto&&e.key==='ArrowRight')step(1);if(activePhoto&&e.key==='ArrowLeft')step(-1)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activePhoto)closePhoto();else if(activePerson)closeDrawer();else if(lineageSelected)resetLineage()}if(activePhoto&&e.key==='ArrowRight')step(1);if(activePhoto&&e.key==='ArrowLeft')step(-1)});
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
 $('#search').addEventListener('input',()=>{let q=norm($('#search').value.trim());let r=$('#searchres');if(!q){r.hidden=true;return}let matches=people.filter(p=>norm(p.name+' '+p.short+' '+p.branch+' '+p.kinship).includes(q));r.innerHTML=matches.length?matches.map(p=>'<button data-result="'+p.id+'">'+esc(p.name)+' <small>· '+esc(p.kinship)+'</small></button>').join(''):'<div style="padding:12px;color:#777">Ничего не найдено</div>';r.hidden=false;r.querySelectorAll('button').forEach(b=>b.onclick=()=>{r.hidden=true;focusPerson(b.dataset.result);openPerson(b.dataset.result);$('#search').value=''})});$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){let b=$('#searchres button');if(b)b.click()}if(e.key==='Escape')$('#searchres').hidden=true});document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))$('#searchres').hidden=true});
 const summaryOrder=["voy_mat","voy_stec","voy_olex","voy_alex","voy_semenst","voy_semeno","voy_semena","voy_ivanolex","voy_ivanrus","voy_semeniv","voy_raina","voy_marina","voy_gavril","voy_danrus","voy_semenp","voy_sofiaf","voy_janf","voy_melch","chr_jakub","chr_bogjak","chr_danjak","chr_martin","chr_bogmart","chr_avdotya","chr_petr","chr_lubka","chr_anast","chr_bogdana","chr_bogpet","chr_dluz","chr_jan","chr_olbr","chr_mich","chr_ovsy","chr_sak","chr_ilia","chr_anna_dz","chr_adam","chr_pac","chr_stan","chr_zar","chr_sofia","chr_fel","chr_michkaz","chr_felker","chr_anna","chr_raec","chr_krysz","chr_marianna","chr_marcjan","chr_regina","chr_janm","chr_joachim","astra_vasyl","astra_vasko","astra_mikhno","astra_ivan","astra_poloneya","astra_fedor","astra_ivan_s","astra_daniel_s","astra_stefan","astra_eva","astra_trojan","astra_justina","astra_halszka","astra_rafal","astra_tomasz","astra_eleonora","astra_jan_teodor","astra_katarzyna","astra_joanna","astra_sofia","astra_jozef","astra_barbara","astra_marcjanna","astra_benedykta","astra_scholastyka","astra_martin","astra_vincent","astra_benedykt2","astra_lukasz2","astra_podsedek","astra_lukasz_l","astra_benedykt3","astra_jan1693","ch_andrzej","ch_kazimierz","ch_antoni_k","ch_aleksander_k","ch_marianna_a","ch_kondrat","ch_hapon","ch_daniel","ch_teodor","ch_petr_t","ch_grzegorz","ch_filip","ch_jan_filip","ch_stan_jan","ch_jozef_o","ch_maciej_j","ch_maciej2","ch_jakub_o","ch_kaz_o","ch_stefan_o","ch_andrzej_o","ch_jan_other","ch_stan_v","ch_dorota","ch_evangelist","ch_lukasz","ch_gr_l","ch_teodor_k","ch_konstanty","ch_bielawski","ch_michal_w","ch_jan_god","ch_constancia","ch_marianna_b","ch_bazyli_i","ch_marianna_h","ch_joanna","ch_mikolaj_d","ch_jerzy_bishop","ch_julia","ch_ivan","ch_jan_k","ch_yulia63","ch_nikolai","ch_podolia","ch_werp_late",'recon_janusz','recon_wanda','recon_helena_jab','recon_jozef_f','recon_wincenty_f','recon_wladyslaw_f','recon_ignacy_f','recon_maciej_f','recon_floriana_f','recon_julia_h','recon_karolina','recon_antoni','recon_barbara_j','recon_helena_kier','recon_jozefa','recon_franciszka_low','recon_beata','recon_krystyna_n','recon_ostroberta','recon_duklana','recon_julian','recon_aniela','recon_edmund','recon_rudolf_g','recon_helena96','recon_antoni_jerzy','recon_maria_g','recon_helena01','recon_kazimierz_m','recon_katarzyna_cz','recon_jakub_m','recon_barbara','recon_marcin_m','recon_marianna_w','recon_jan_mik','recon_mogil_nn','recon_katarzyna_m','recon_franciszka_m','recon_dorota_m','recon_fabian','recon_semen16','recon_harasim','recon_konstanty','recon_anna_z','recon_eufemia','recon_obrynska','recon_szymon','recon_mikolaj','recon_katarzyna','recon_marianna','recon_florian_st','recon_krystyna','recon_florian','recon_jozef','recon_jan_m','recon_wincenty','recon_ignacy','recon_jerzy_onufry','recon_wladyslaw','recon_jan_ant','recon_walery','recon_jan_brunon','recon_chryzostom','recon_rudolf','recon_gedymin','recon_aldona','benedykt_b','jerzy_piotr_b','anna_mogil_b','anna_wojn_b','stanislaw_uncle_b','iosif_yakov_b','onufriy_yakov_b','ksaveriy_grig_b','avgustin_grig_b','lavrentiy_vas_b','anton_pavel_b','jan_b','stefan_b','felician_b','marianna_k_b','jan_fel_b','lavrentiy_b','iustina_b','ivan_statkevich','pavel_lavrentiev_b','alexandra_ivanovna_b','anton_lav_b','yakov_lav_b','grigory_lav_b','vasily_lav_b','bulakh_pavel_v','bulakh_stepan','bulakh_daughter','bulakh_next','bulakh_descendants','fyodor_b','anna_b','nikodim_b','porfiry_b','nadezhda_b','anastasia_b','feodosiy_b','savva','savva_sp','ernst','alla_sp','alla','valentin','alla_son','alla_son_sp','alla_grandson','emma','emma_sp','edgar','tatiana','nikolai','mavra_e','anisim','petr','fyodor','marfa','ivan_sed','agripina_lad','agafia_sav','alex1898','tim','klavdia','elizaveta','agrippina','alex','galina','yuri','vera','anna','loginov','makar','maria','raisa','markov_alexander','markov_vova','markov_lesha','kirill'];for(const id of summaryOrder){let p=lookup[id];let card=document.createElement('article');card.className='summary-card';card.innerHTML='<div class="eyebrow">'+esc(p.branch)+'</div><h3><button class="open">'+esc(p.name)+'</button>'+countryFlag(p)+'</h3><div class="kinship-profile">'+esc(p.kinship)+'</div><span class="badge">'+esc(p.badge)+'</span>'+p.bio.map(t=>'<p>'+esc(t)+'</p>').join('')+'<div class="refs">'+p.sources.map(s=>'<a class="ref" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+' ↗</a>').join('')+'</div>';card.querySelector('.open').onclick=()=>openPerson(id);$('#summarygrid').append(card)}
