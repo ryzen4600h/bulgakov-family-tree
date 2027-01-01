@@ -670,6 +670,8 @@ $('#line-fit').onclick=fitLineage;$('#line-person').onclick=()=>{if(lineageSelec
 
 
 const primarySpine=['recon_konstanty','benedykt_b','jerzy_piotr_b','jan_b','stefan_b','felician_b','lavrentiy_b','pavel_lavrentiev_b','fyodor_b','savva','ernst','raisa','kirill'];
+// The original dotted group beside Mavra is an association, not parentage.
+for(const id of ['ivan_sed','agripina_lad','agafia_sav'])if(lookup.marfa&&lookup[id])rememberLine('marfa',id,'association',true);
 const directIds=new Set(primarySpine);for(const id of primarySpine)for(const spouse of lineageSpouses.get(id)||[])directIds.add(spouse);
 const originalTree=new Map(people.map(p=>[p.id,{x:p.x,y:p.y,w:p.w,h:p.h}]));
 const visualStyles=new Map();
@@ -710,7 +712,7 @@ function computeTreeLayout(persons,relations,scope,original){
    g.w=x;g.old=g.ids.reduce((sum,id)=>sum+original.get(id).x+original.get(id).w/2,0)/g.ids.length;g.axis=isMain?activeSpine.find(id=>g.ids.includes(id)):null;
    g.centerOffset=g.axis&&!combined?g.offsets.get(g.axis)+byId.get(g.axis).w/2:g.w/2;
   }
-  for(const r of localLinks){if(r.type!=='parent')continue;const a=groupByPerson.get(r.a),b=groupByPerson.get(r.b);if(a!==b){a.adj.add(b);b.adj.add(a)}}
+  for(const r of localLinks){if(!['parent','association'].includes(r.type))continue;const a=groupByPerson.get(r.a),b=groupByPerson.get(r.b);if(a!==b){a.adj.add(b);b.adj.add(a)}}
   const rows=Array.from({length:rank+1},(_,i)=>groups.filter(g=>g.rank===i).sort((a,b)=>a.old-b.old));
   const center=g=>g.x+g.centerOffset;
   function place(row,desired,first=false){
@@ -765,7 +767,7 @@ function computeTreeLayout(persons,relations,scope,original){
  return {positions,sections,w:Math.ceil(width),h:Math.ceil(Math.max(top+mainLayout.h+30,y)),extraY:families.length||singleton.length?extraY:null};
 }
 function stageDiv(cls,x,y,w,h,text){const el=document.createElement('div');el.className=cls+' layout-generated';el.style.cssText='left:'+x+'px;top:'+y+'px;'+(w===null?'':'width:'+w+'px;')+(h===null?'':'height:'+h+'px;');if(text!=null)el.textContent=text;stage.append(el);return el}
-function relColor(r){const original=visualStyles.get(lineKey(r.a,r.b));return original?.color||(r.type==='spouse'?'var(--gold)':lookup[r.a].reconstructed||lookup[r.b].reconstructed?'#a7b0b2':lookup[r.a].branch==='Марковы'?'var(--paternal)':krivBranches.has(lookup[r.a].branch)?'var(--green)':'var(--blue)')}
+function relColor(r){const original=visualStyles.get(lineKey(r.a,r.b));return original?.color||(['spouse','association'].includes(r.type)?'var(--gold)':lookup[r.a].reconstructed||lookup[r.b].reconstructed?'#a7b0b2':lookup[r.a].branch==='Марковы'?'var(--paternal)':krivBranches.has(lookup[r.a].branch)?'var(--green)':'var(--blue)')}
 function drawPanel(panel){
  stageDiv('layout-panel'+(panel.isMain?' main-panel':''),panel.x+12,panel.y+4,panel.w-24,panel.h-8,null);
  stageDiv('layout-title',panel.x+28,panel.y+20,panel.w-56,null,panel.title+' · '+panel.component.length+' чел.');
