@@ -376,6 +376,29 @@ html:has(#tree.expanded){overflow:hidden}
  #vp{height:70svh}
 }
 @media(max-width:375px){#options #depth{display:none}#search::placeholder{font-size:13px}}
+
+/* Archive atlas — restrained gilt scrollwork, readable branch colors, no image requests. */
+#stage .person{border-radius:11px;background:linear-gradient(145deg,#fffdf5,#f4efe2);box-shadow:0 3px 8px #051e2140,inset 0 0 0 3px #fff9}
+#stage .person::before{width:3px;top:24px;bottom:24px}
+#stage .person::after{content:"";position:absolute;inset:3px;pointer-events:none;border:1px solid #aa875b42;border-radius:8px;opacity:.72;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22translate(0%200)%20scale(1%201)%22%20fill%3D%22none%22%20stroke%3D%22%23ad8b51%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022V8Q1%201%208%201H22M4%2013V8Q4%204%208%204H13M4%204Q13%204%2015%2010Q8%2010%204%204M4%204Q4%2013%2010%2015Q10%208%204%204%22%2F%3E%3Cpath%20d%3D%22M3%2019l2-2-2-2-2%202zM19%203l-2%202-2-2%202-2z%22%20fill%3D%22%23ad8b51%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left top,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22translate(24%200)%20scale(-1%201)%22%20fill%3D%22none%22%20stroke%3D%22%23ad8b51%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022V8Q1%201%208%201H22M4%2013V8Q4%204%208%204H13M4%204Q13%204%2015%2010Q8%2010%204%204M4%204Q4%2013%2010%2015Q10%208%204%204%22%2F%3E%3Cpath%20d%3D%22M3%2019l2-2-2-2-2%202zM19%203l-2%202-2-2%202-2z%22%20fill%3D%22%23ad8b51%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right top,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22translate(0%2024)%20scale(1%20-1)%22%20fill%3D%22none%22%20stroke%3D%22%23ad8b51%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022V8Q1%201%208%201H22M4%2013V8Q4%204%208%204H13M4%204Q13%204%2015%2010Q8%2010%204%204M4%204Q4%2013%2010%2015Q10%208%204%204%22%2F%3E%3Cpath%20d%3D%22M3%2019l2-2-2-2-2%202zM19%203l-2%202-2-2%202-2z%22%20fill%3D%22%23ad8b51%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") left bottom,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20transform%3D%22translate(24%2024)%20scale(-1%20-1)%22%20fill%3D%22none%22%20stroke%3D%22%23ad8b51%22%20stroke-width%3D%22.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%2022V8Q1%201%208%201H22M4%2013V8Q4%204%208%204H13M4%204Q13%204%2015%2010Q8%2010%204%204M4%204Q4%2013%2010%2015Q10%208%204%204%22%2F%3E%3Cpath%20d%3D%22M3%2019l2-2-2-2-2%202zM19%203l-2%202-2-2%202-2z%22%20fill%3D%22%23ad8b51%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right bottom;background-size:18px 18px;background-repeat:no-repeat;z-index:2}
+#stage .person.kirill{background:linear-gradient(145deg,#234b43,#14342e);border-color:#b9a375}
+#stage .person.kirill::after{opacity:.9;border-color:#d6b77a66}
+#stage .person[data-status=hypothesis]::after,#stage .person.unknown::after{opacity:.33;border-style:dashed}
+#stage .person:hover::after,#stage .person.line-picked::after{opacity:1}
+#stage .layout-panel{border-color:#cdb48248;border-radius:26px;box-shadow:inset 0 0 0 5px #d6bd8020,inset 0 0 0 7px #d6bd8018}
+#stage .layout-panel.main-panel{border-color:#e2c38a65}
+#stage .layout-title{font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#e9d8b3;letter-spacing:.14em}
+#stage .layout-row{border-bottom:1px solid #d6bc8b32;color:#e3d1a588;letter-spacing:.19em}
+#stage .layout-pair{border-radius:16px;border:1px solid #e0c58c50;background:#e6d2a20a;box-shadow:inset 0 0 0 3px #d1bd8410}
+#stage .group-photo{border-radius:10px;border:1px solid #bb9c65;background:#efe2c3}
+#stage .edges path{stroke-width:3;opacity:.92;stroke-linecap:round;stroke-linejoin:round}
+#stage .edges path.dashed{stroke-width:2.6;stroke-dasharray:6 7;opacity:.84}
+#stage .edges circle{stroke:#183b38;stroke-width:1.2}
+#stage.line-focus-active .edges path.line-member{stroke-width:4.7}
+#stage.map-overview .person::after,#stage.dragging .person::after,#stage .person.offscreen-card::after{display:none}
+#stage.map-overview .person{background:var(--branch);box-shadow:none;border:4px solid #fff9}
+#stage.map-overview .person.line-member{background:#ffdf9a}
+
 </style></head><body>
 <div class="nav"><div class="wrap navrow"><div class="brand"><div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M12 21V10M12 16l-7-5M12 14l7-6M5 11V5M19 8V3M12 10V3"/><circle cx="5" cy="4" r="2"/><circle cx="19" cy="3" r="2"/><circle cx="12" cy="3" r="2"/></svg></div><span>Семейный архив</span></div><div class="tabs"><button class="tab active" data-tab="tree"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></svg><span>Древо</span></button><button class="tab" data-tab="summary"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Хроника</span></button><button class="tab" data-tab="gallery"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.7"/><path d="m4 17 5-5 4 4 3-3 5 5"/></svg><span>Фото и документы</span></button></div></div></div>
 <main class="wrap"><header class="hero"><div><div class="eyebrow">Открытый семейный архив</div><h1>Род Булгаковых</h1><p>Семейные фотографии, воспоминания и архивные документы.</p></div><div class="stats"><div class="stat"><b id="total-cards">171</b><span>карточек</span></div><div class="stat"><b id="total-photos">23</b><span>фото и документов</span></div></div></header>
@@ -797,7 +820,7 @@ function computeTreeLayout(persons,relations,scope,original){
  const main=comps.find(c=>c.includes('ernst'))||comps.reduce((a,b)=>a.length>=b.length?a:b,[]);
  const other=comps.filter(c=>c!==main).sort((a,b)=>b.length-a.length||Math.min(...a.map(id=>original.get(id).y))-Math.min(...b.map(id=>original.get(id).y)));
  const singleton=other.filter(c=>c.length===1).flat(),families=other.filter(c=>c.length>1);
- const CARD_GAP=24,GROUP_GAP=86,ROW_STEP=300,PAD=58,PANEL_GAP=34;
+ const CARD_GAP=28,GROUP_GAP=62,ROW_STEP=275,PAD=58,PANEL_GAP=34;
  function organize(component,isMain){
   const include=new Set(component),localLinks=links.filter(r=>include.has(r.a)&&include.has(r.b));
   const activeSpine=primarySpine,combined=false;
@@ -886,10 +909,58 @@ function computeTreeLayout(persons,relations,scope,original){
     }
    }if(!changed)break;
   }
-  // With the final order fixed, align each group toward its relatives; all row cards remain separate.
-  for(let pass=0;pass<4;pass++)for(const i of (pass%2?[...rows.keys()].reverse():[...rows.keys()])){
-   const scores=new Map();for(const g of rows[i]){const near=[...g.adj].filter(q=>pass%2?q.rank>i:q.rank<i);if(near.length)scores.set(g,near.reduce((sum,q)=>sum+center(q),0)/near.length)}place(rows[i],scores,false)
+  // Align each documented family around the midpoint of its parents, not around an arbitrary row.
+  // A non-overlap projection leaves extra room only where the family structure requires it.
+  const familiesByKey=new Map(),parentByChild=new Map();
+  for(const r of localLinks){if(r.type!=='parent')continue;if(!parentByChild.has(r.b))parentByChild.set(r.b,[]);parentByChild.get(r.b).push(r)}
+  for(const [child,rs] of parentByChild){
+   const parts=new Map();for(const r of rs){const row=groupByPerson.get(r.a).rank;if(!parts.has(row))parts.set(row,[]);parts.get(row).push(r)}
+   for(const [row,ps] of parts){
+    const parents=[...new Set(ps.map(r=>r.a))].sort(),key=parents.join('|')+'@'+groupByPerson.get(child).rank;
+    if(!familiesByKey.has(key))familiesByKey.set(key,{parents,children:[],rels:[]});
+    const family=familiesByKey.get(key);family.children.push(child);family.rels.push(...ps);
+   }
   }
+  const constraints=[];
+  function align(idsA,idsB,weight){
+   const terms=new Map();let fixed=0;
+   for(const [members,sign] of [[idsA,1],[idsB,-1]])for(const id of members){
+    const g=groupByPerson.get(id),v=sign/members.length;terms.set(g,(terms.get(g)||0)+v);fixed+=v*(g.offsets.get(id)+byId.get(id).w/2);
+   }
+   const coeff=[...terms].filter(([g,v])=>Math.abs(v)>1e-8);
+   if(coeff.length)constraints.push({coeff,fixed,weight});
+  }
+  for(const family of familiesByKey.values()){
+   const weight=family.rels.every(r=>r.uncertain)?0.65:2.6;
+   align(family.parents,family.children,weight*20*(family.children.length===1&&family.children.some(id=>activeSpine.includes(id))?3:1));
+   for(const child of family.children)align(family.parents,[child],weight*0.25/Math.max(1,family.children.length));
+  }
+  // Weighted isotonic projection: fixed order, separate adjacent cards, flexible family gaps.
+  function project(row){
+   let offset=0;const blocks=[],offsets=[];
+   for(let i=0;i<row.length;i++){
+    const g=row[i];offsets.push(offset);const z=g.x-offset;
+    blocks.push({a:i,b:i,sum:z,n:1});
+    while(blocks.length>1&&blocks.at(-2).sum/blocks.at(-2).n>blocks.at(-1).sum/blocks.at(-1).n){
+     const b=blocks.pop(),a=blocks.pop();blocks.push({a:a.a,b:b.b,sum:a.sum+b.sum,n:a.n+b.n});
+    }
+    const next=row[i+1];offset+=g.w+(next&&up.get(g).some(p=>up.get(next).includes(p))?GROUP_GAP*.65:GROUP_GAP);
+   }
+   for(const b of blocks)for(let i=b.a;i<=b.b;i++)row[i].x=offsets[i]+b.sum/b.n;
+  }
+  const initial=new Map(groups.map(g=>[g,g.x])),curvature=new Map(groups.map(g=>[g,0.004]));
+  for(const c of constraints){const norm=c.coeff.reduce((s,[g,v])=>s+Math.abs(v),0);for(const [g,v] of c.coeff)curvature.set(g,curvature.get(g)+c.weight*Math.abs(v)*norm)}
+  const step=.84/Math.max(1,...curvature.values());
+  for(let iter=0;iter<900;iter++){
+   const gradient=new Map(groups.map(g=>[g,0.004*(g.x-initial.get(g))]));
+   for(const c of constraints){const error=c.fixed+c.coeff.reduce((s,[g,v])=>s+v*g.x,0);for(const [g,v] of c.coeff)gradient.set(g,gradient.get(g)+c.weight*v*error)}
+   for(const g of groups)g.x-=step*gradient.get(g);
+   for(const row of rows)project(row);
+  }
+  // A single translation retains the direct line near the center without distorting families.
+  const anchorGroups=groups.filter(g=>g.axis);
+  const mid=anchorGroups.length?anchorGroups.reduce((s,g)=>s+center(g),0)/anchorGroups.length:0;
+  for(const g of groups)g.x-=mid;
   const min=Math.min(...groups.map(g=>g.x)),max=Math.max(...groups.map(g=>g.x+g.w));
   const axis=groups.some(g=>g.axis),half=Math.max(Math.abs(min),Math.abs(max)),left=axis?-half:min,width=(axis?half*2:max-min)+PAD*2;
   const placements=[],arts=[],decor=[],rowY=new Map(),rowExt=[];
@@ -987,7 +1058,7 @@ function renderLayoutWires(wires){
 }
 
 function drawPanel(panel){
- const wires=[],route=(points,color,dashed=false)=>wires.push({points,color,dashed,keys:[...lineageDrawing]});
+ const wires=[],junctions=[],route=(points,color,dashed=false)=>wires.push({points,color,dashed,keys:[...lineageDrawing]});
  stageDiv('layout-panel'+(panel.isMain?' main-panel':''),panel.x+12,panel.y+4,panel.w-24,panel.h-8,null);
  drawFamilyHeraldry(panel);
  stageDiv('layout-title',panel.x+28,panel.y+20,panel.w-56,null,panel.title+' · '+panel.component.length+' чел.');
@@ -1011,10 +1082,14 @@ function drawPanel(panel){
  const perGap=new Map();for(const bus of buses.values()){const a=bus.parents.map(cx),b=bus.children.map(cx);bus.sx=a.length===1?a[0]:(Math.min(...a)+Math.max(...a))/2;bus.lo=Math.min(bus.sx,...b);bus.hi=Math.max(bus.sx,...b);const key=bus.py+'@'+bus.ty;if(!perGap.has(key))perGap.set(key,[]);perGap.get(key).push(bus)}
  for(const bs of perGap.values()){
   const lanes=[];bs.sort((a,b)=>a.lo-b.lo||a.hi-b.hi);for(const b of bs){let i=lanes.findIndex(end=>end+10<b.lo);if(i<0)i=lanes.length;lanes[i]=b.hi;b.lane=i}
-  for(const b of bs){const rels=b.rels,uncertain=rels.every(r=>r.uncertain),col=relColor(rels.find(r=>!r.uncertain)||rels[0]),sy=b.py+132,ty=b.ty,lv=sy+24+b.lane*Math.min(18,Math.max(6,(ty-sy-54)/Math.max(1,lanes.length-1)));
+  for(const b of bs){const rels=b.rels,uncertain=rels.every(r=>r.uncertain),col=relColor(rels.find(r=>!r.uncertain)||rels[0]),sy=b.py+132,ty=b.ty,lv=sy+(ty-sy)/2+(b.lane-(lanes.length-1)/2)*Math.min(18,Math.max(6,(ty-sy-52)/Math.max(1,lanes.length-1)));
    const keysFor=cs=>rels.filter(r=>cs.includes(r.b)).map(r=>lineKey(r.a,r.b)),all=keysFor(b.children);
    if(b.parents.length>1){for(const id of b.parents){const rs=rels.filter(r=>r.a===id),x=cx(id),dash=rs.every(r=>r.uncertain);taggedLine(rs.map(r=>lineKey(r.a,r.b)),()=>route([[x,sy],[x,sy+8],[b.sx,sy+8]],relColor(rs.find(r=>!r.uncertain)||rs[0]),dash))}}
-   taggedLine(all,()=>route([[b.sx,sy+(b.parents.length>1?8:0)],[b.sx,lv]],col,uncertain));
+   const startY=sy+(b.parents.length>1?8:0);
+   if(b.children.length===1){const child=b.children[0];taggedLine(all,()=>route([[b.sx,startY],[b.sx,lv],[cx(child),lv],[cx(child),yt(child)]],col,uncertain));continue}
+   taggedLine(all,()=>route([[b.sx,startY],[b.sx,lv]],col,uncertain));
+   if(!uncertain)junctions.push({x:b.sx,y:lv,col,keys:all});
+
    const xs=[...new Set([b.sx,...b.children.map(cx)])].sort((a,b)=>a-b);
    for(let i=0;i<xs.length-1;i++){const a=xs[i],z=xs[i+1],relevant=b.children.filter(id=>cx(id)<=a&&b.sx>=z||cx(id)>=z&&b.sx<=a);taggedLine(keysFor(relevant),()=>route([[a,lv],[z,lv]],col,uncertain))}
    for(const child of b.children){const rs=rels.filter(r=>r.b===child),dashed=rs.every(r=>r.uncertain);taggedLine(keysFor([child]),()=>route([[cx(child),lv],[cx(child),yt(child)]],relColor(rs.find(r=>!r.uncertain)||rs[0]),dashed))}
@@ -1022,6 +1097,7 @@ function drawPanel(panel){
  }
  for(const r of other){const a=lookup[r.a],b=lookup[r.b],keys=[lineKey(r.a,r.b)],col=relColor(r);taggedLine(keys,()=>{if(a.y===b.y){const top=a.y-16;route([[cx(r.a),yt(r.a)],[cx(r.a),top],[cx(r.b),top],[cx(r.b),yt(r.b)]],col,true)}else{const m=(yb(r.a)+yt(r.b))/2;route([[cx(r.a),yb(r.a)],[cx(r.a),m],[cx(r.b),m],[cx(r.b),yt(r.b)]],col,true)}})}
  renderLayoutWires(wires);
+ for(const j of junctions)taggedLine(j.keys,()=>dot(j.x,j.y,j.col,3));
 }
 function relayout(scope){
  if(currentLayoutScope===scope&&currentLayout)return;
