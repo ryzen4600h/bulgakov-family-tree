@@ -275,6 +275,10 @@ html:has(#tree.expanded){overflow:hidden}
 #line-selection small{display:block;color:#e0cba3;font-size:11px;margin-top:3px}
 #line-selection button{font:inherit;font-weight:650;min-height:33px;padding:6px 11px;background:#fff2d515;color:#fff4d8;border:1px solid #d5bc8c70;border-radius:8px;cursor:pointer;white-space:nowrap}
 #line-selection button:hover,#line-selection button:focus-visible{background:#fff2d52e}
+#line-chips{flex:1 0 100%;display:flex;gap:5px;max-height:76px;overflow:auto;flex-wrap:wrap;overscroll-behavior:contain}
+#line-chips button{font-size:11px;min-height:27px;padding:4px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;border-color:#ffd99890;background:#ffd99820}
+#line-selection #line-multi[aria-pressed=true]{background:#ffd99826;border-color:#ffd998a0}
+@media(max-width:700px){#line-chips{max-height:72px}#line-selection #line-chips button{flex:0 1 auto;min-height:34px}}
 @media(max-width:700px){#line-selection{left:8px;right:8px;bottom:62px;max-width:none;gap:5px;padding:7px;align-items:center}#line-selection>div{flex:1 0 100%;min-width:0}#line-selection strong{max-width:100%;font-size:12px}#line-selection button{min-height:38px;flex:1;padding:6px 5px}}
 
 /* Generation-first layout: all panels and tracks are recomputed from the selected family set. */
@@ -423,7 +427,7 @@ function countryProfile(p){const flags=flagsOf(p),c=p.country||{};return '<div c
 let diagramOffset=2470, diagramX=5900;
 
 const lineageRelations=new Map(),lineageParents=new Map(),lineageChildren=new Map(),lineageSpouses=new Map();
-let lineageDrawing=[],lineageSelected=null,lineageState=null;
+let lineageDrawing=[],lineageSelected=null,lineageState=null;const lineageSelections=new Set(),lineageCache=new Map();let multiLineage=true;
 const lineKey=(a,b)=>[a,b].sort().join('|');
 function rememberLine(a,b,type='parent',uncertain=false){
  if(a===b||!lookup[a]||!lookup[b])return null;
@@ -690,7 +694,7 @@ for(const r of[{"a":"benedykt_b","b":"jerzy_piotr_b","type":"parent","uncertain"
 
 
 function fillCard(b,p){if(!b.firstChild)b.innerHTML='<span class="familyname kinship">'+esc(p.kinshipShort)+'</span><span class="name">'+esc(htmlName(p))+'</span><span class="date">'+esc(p.dates)+'</span><span class="status">'+esc(p.badge)+'</span><span class="mini'+(p.avatar?'':' initial-mini')+'">'+avatarMarkup(p)+'</span>'+countryFlag(p)}
-for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='ernst'?' ernst':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.addEventListener('focus',()=>fillCard(b,p));b.setAttribute('aria-pressed','false');b.onclick=()=>{if(scale<.42){remember();toPerson(p.id,260);selectLineage(p.id)}else toggleLineage(p.id)};b.ondblclick=()=>{if(lineageSelected!==p.id)selectLineage(p.id);openPerson(p.id)};stage.append(b)}
+for(const [i,p] of people.entries()){let b=document.createElement('button');b.className='person '+p.status+(p.id==='ernst'?' ernst':'')+(p.avatar?' withmini':'');b.dataset.id=p.id;b.dataset.status=p.status;b.style.cssText='left:'+(p.x+diagramX)+'px;top:'+p.y+'px;width:'+p.w+'px;height:'+p.h+'px;--branch:'+branch(p)+';animation-delay:'+Math.min(i*45,550)+'ms';b.title=p.branch+' · '+p.kinship;b.setAttribute('aria-label',p.name+' — '+p.kinship);b.addEventListener('focus',()=>fillCard(b,p));b.setAttribute('aria-pressed','false');b.onclick=e=>{if(e.detail>1)return;if(scale<.42){remember();toPerson(p.id,260)}toggleLineage(p.id,e.ctrlKey||e.metaKey||e.shiftKey)};b.ondblclick=()=>{if(!lineageSelections.has(p.id))selectLineage(p.id);openPerson(p.id)};stage.append(b)}
 
 // The camera stores the same world coordinates as the original archive.
 const rig=$('#rig'),terrain=$('#terrain'),atlas=$('#tree'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -702,7 +706,7 @@ const expandIcon='M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',shrinkIcon='M10 4v6H4m10
 const stops=[['ernst','Эрнст'],['savva','Савва'],['fyodor_b','Фёдор'],['lavrentiy_b','Лаврентий'],['felician_b','Фелициан'],['jerzy_piotr_b','Старшие Булгаки'],['bulakh_pavel_v','Ветвь Булах'],['recon_jan_brunon','Ян Брунон']];
 vp.insertAdjacentHTML('beforeend','<nav id="places" class="atlas-ui" aria-label="Перейти к ветви">'+stops.map(([id,name])=>'<button data-go="'+id+'">'+name+'</button>').join('')+'</nav><div class="atlas-ui" id="options"><button id="returnMap" title="Назад" aria-label="Вернуться к предыдущему виду" disabled>'+icon('M10 5 3 12l7 7M3 12h12a6 6 0 0 1 6 6')+'</button><button id="depth" title="Объёмные эффекты">'+icon('M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10')+'3D</button><button id="expandMap" title="Развернуть схему" aria-label="Развернуть схему">'+icon(expandIcon)+'</button></div><div class="atlas-ui" id="mapKey" title="Перейти в эту часть древа"><svg viewBox="0 0 12350 3900" aria-hidden="true">'+people.map(p=>'<rect data-map-id="'+p.id+'" x="'+(p.x+diagramX)+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="28" fill="'+(p.reconstructed?'#9da6a8':p.branch==='Булгаковы'?'#9cc6d8':'#a9cfb8')+'" opacity=".65"/>').join('')+'<rect id="bounds" fill="#ffe0a42a" stroke="#ffe0a4" stroke-width="34" rx="50"/></svg></div>');
 
-vp.insertAdjacentHTML('beforeend','<div id="line-selection" class="atlas-ui" hidden><div aria-live="polite"><strong id="line-name"></strong><small id="line-note"></small></div><button id="line-fit" type="button">Линия целиком</button><button id="line-person" type="button">Карточка</button><button id="line-reset" type="button" aria-label="Сбросить подсветку">Сброс ×</button></div>');
+vp.insertAdjacentHTML('beforeend','<div id="line-selection" class="atlas-ui" hidden><div aria-live="polite"><strong id="line-name"></strong><small id="line-note"></small></div><div id="line-chips" aria-label="Выбранные ветви"></div><button id="line-multi" type="button" aria-pressed="true" title="Переключить множественный выбор">Мультивыбор: вкл.</button><button id="line-fit" type="button">Все линии целиком</button><button id="line-person" type="button">Карточка</button><button id="line-reset" type="button" aria-label="Сбросить подсветку">Сброс ×</button></div>');
 vp.append($('#diagram-controls'));
 $('#diagram-controls').classList.add('atlas-ui');
 vp.tabIndex=0;
@@ -739,22 +743,42 @@ function calculateLineage(id){
 }
 function paintLineage(){
  const active=!!lineageState;stage.classList.toggle('line-focus-active',active);
- for(const el of nodes){const on=active&&lineageState.members.has(el.dataset.id);el.classList.toggle('line-member',on);el.classList.toggle('line-away',active&&!on);el.classList.toggle('line-picked',el.dataset.id===lineageSelected);el.setAttribute('aria-pressed',String(el.dataset.id===lineageSelected))}
+ for(const el of nodes){const on=active&&lineageState.members.has(el.dataset.id);el.classList.toggle('line-member',on);el.classList.toggle('line-away',active&&!on);el.classList.toggle('line-picked',lineageSelections.has(el.dataset.id));el.setAttribute('aria-pressed',String(lineageSelections.has(el.dataset.id)))}
  for(const e of stage.querySelectorAll('#edges path,#edges circle')){const on=active&&(e.dataset.lineKeys||'').split(' ').some(k=>lineageState.links.has(k));e.classList.toggle('line-member',on);e.classList.toggle('line-away',active&&!on)}
  for(const e of mapKey.querySelectorAll('[data-map-id]')){const on=active&&lineageState.members.has(e.dataset.mapId);e.classList.toggle('line-member',on);e.classList.toggle('line-away',active&&!on)}
  $('#line-selection').hidden=!active;
- if(active){$('#line-name').textContent=lookup[lineageSelected].short;const count=[...lineageState.members].filter(id=>inFamilyScope(lookup[id])).length;$('#line-note').textContent=(lineageState.path?'Родственная линия на древе':'Отдельная линия, связь с Эрнстом не установлена')+' · '+count+' чел.'+(lineageState.provisional?' · есть гипотезы/браки':'')}
+ $('#line-multi').setAttribute('aria-pressed',String(multiLineage));$('#line-multi').textContent='Мультивыбор: '+(multiLineage?'вкл.':'выкл.');
+ const chips=$('#line-chips');chips.replaceChildren();
+ if(active){
+  const n=lineageSelections.size,count=[...lineageState.members].filter(id=>inFamilyScope(lookup[id])).length;
+  $('#line-name').textContent=n===1?lookup[lineageSelected].short:'Выбрано линий: '+n;
+  $('#line-note').textContent=(n===1&&!lineageCache.get(lineageSelected)?.path?'Связь с Эрнстом не установлена · ':'')+count+' чел. · '+(multiLineage?'Нажмите другую карточку, чтобы добавить линию':'Нажмите карточку для выбора')+(lineageState.provisional?' · есть гипотезы/браки':'');
+  $('#line-fit').textContent=n>1?'Все линии целиком':'Линия целиком';
+  for(const id of lineageSelections){const chip=document.createElement('button');chip.type='button';chip.textContent=lookup[id].short+' ×';chip.title='Убрать '+lookup[id].short;chip.setAttribute('aria-label',chip.title);chip.onclick=()=>removeLineage(id);chips.append(chip)}
+ }
 }
-function selectLineage(id){if(!lookup[id])return;lineageSelected=id;lineageState=calculateLineage(id);paintLineage()}
-function resetLineage(){lineageSelected=null;lineageState=null;paintLineage()}
-function toggleLineage(id){if(lineageSelected===id)resetLineage();else selectLineage(id)}
+function refreshLineages(){
+ lineageSelected=[...lineageSelections].at(-1)||null;
+ if(!lineageSelected){lineageState=null;paintLineage();return}
+ const members=new Set(),links=new Set();let provisional=false;
+ for(const id of lineageSelections){
+  if(!lineageCache.has(id))lineageCache.set(id,calculateLineage(id));
+  const result=lineageCache.get(id);for(const member of result.members)members.add(member);for(const link of result.links)links.add(link);provisional||=result.provisional;
+ }
+ lineageState={members,links,provisional};paintLineage()
+}
+function selectLineage(id,add=multiLineage){if(!lookup[id])return;if(!add)lineageSelections.clear();lineageSelections.delete(id);lineageSelections.add(id);refreshLineages()}
+function removeLineage(id){lineageSelections.delete(id);refreshLineages()}
+function resetLineage(){lineageSelections.clear();refreshLineages()}
+function toggleLineage(id,forceAdd=false){if(lineageSelections.has(id))removeLineage(id);else selectLineage(id,multiLineage||forceAdd)}
+function toggleMultiLineage(){multiLineage=!multiLineage;if(!multiLineage&&lineageSelected)selectLineage(lineageSelected,false);else refreshLineages()}
 function fitLineage(){
  if(!lineageState)return;
  const ps=[...lineageState.members].map(id=>lookup[id]).filter(p=>inFamilyScope(p));if(!ps.length)return;
  const pad=64,x=Math.min(...ps.map(p=>p.x+diagramX))-pad,y=Math.min(...ps.map(p=>p.y))-pad,right=Math.max(...ps.map(p=>p.x+diagramX+p.w))+pad,bottom=Math.max(...ps.map(p=>p.y+p.h))+pad;
  remember();overview=false;const k=Math.min((vp.clientWidth-32)/(right-x),Math.max(100,vp.clientHeight-150)/(bottom-y),1.05);fly((x+right)/2,(y+bottom)/2,k,550);
 }
-$('#line-fit').onclick=fitLineage;$('#line-person').onclick=()=>{if(lineageSelected)openPerson(lineageSelected)};$('#line-reset').onclick=resetLineage;
+$('#line-multi').onclick=toggleMultiLineage;$('#line-fit').onclick=fitLineage;$('#line-person').onclick=()=>{if(lineageSelected)openPerson(lineageSelected)};$('#line-reset').onclick=resetLineage;
 
 
 const primarySpine=['recon_konstanty','benedykt_b','jerzy_piotr_b','jan_b','stefan_b','felician_b','lavrentiy_b','pavel_lavrentiev_b','fyodor_b','savva','ernst'];
@@ -1193,7 +1217,7 @@ function syncListScope(){if(!listReady)return;document.querySelectorAll('.list-p
 function applyFamilyScope(value,zoom=true){
  if(!['all','direct'].includes(value))value='all';
  const changed=familyScope!==value||currentLayoutScope!==value;familyScope=value;
- if(lineageSelected&&!inFamilyScope(lookup[lineageSelected]))resetLineage();
+ for(const id of [...lineageSelections])if(!inFamilyScope(lookup[id]))lineageSelections.delete(id);refreshLineages();
  document.querySelectorAll('[data-scope-choice]').forEach(b=>{const on=b.dataset.scopeChoice===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
  const count=people.filter(p=>inFamilyScope(p)).length;$('#scope-count').textContent=count+' из '+people.length;$('#fit').textContent=value==='all'?'Обзор':'Вся ветвь';
  nodes.forEach(el=>el.classList.toggle('branch-hidden',!inFamilyScope(lookup[el.dataset.id])));
