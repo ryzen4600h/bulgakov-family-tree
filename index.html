@@ -901,7 +901,7 @@ function stageDiv(cls,x,y,w,h,text){const el=document.createElement('div');el.cl
 function relColor(r){return r.type!=='parent'?'var(--gold)':lookup[r.a].reconstructed||lookup[r.b].reconstructed?'#a7b0b2':'var(--blue)'}
 
 const FAMILY_HERALDRY=[
-
+ {name:'Булгаки · Сырокомля',image:'photos/syrokomla.svg',ids:['benedykt_b','jerzy_piotr_b','jan_b','stefan_b','felician_b','lavrentiy_b','pavel_lavrentiev_b','fyodor_b']},
 
 
 
@@ -1195,7 +1195,7 @@ function applyFamilyScope(value,zoom=true){
  const changed=familyScope!==value||currentLayoutScope!==value;familyScope=value;
  if(lineageSelected&&!inFamilyScope(lookup[lineageSelected]))resetLineage();
  document.querySelectorAll('[data-scope-choice]').forEach(b=>{const on=b.dataset.scopeChoice===value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
- const count=people.filter(p=>inFamilyScope(p)).length;$('#scope-count').textContent=count+' из '+people.length;$('#fit').textContent=value==='all'?'Всё древо':'Вся ветвь';
+ const count=people.filter(p=>inFamilyScope(p)).length;$('#scope-count').textContent=count+' из '+people.length;$('#fit').textContent=value==='all'?'Обзор':'Вся ветвь';
  nodes.forEach(el=>el.classList.toggle('branch-hidden',!inFamilyScope(lookup[el.dataset.id])));
  goButtons.forEach(el=>el.classList.toggle('branch-hidden',!inFamilyScope(lookup[el.dataset.go])));
  mapKey.querySelectorAll('[data-map-id]').forEach(el=>el.classList.toggle('branch-hidden',!inFamilyScope(lookup[el.dataset.mapId])));
@@ -1230,7 +1230,7 @@ function runSearch(){
  const matches=personIndex.filter(item=>words.every(w=>item.text.includes(w)));
  const rank=item=>item.name.startsWith(input)?0:words.every(w=>item.name.includes(w))?1:2;
  matches.sort((a,b)=>rank(a)-rank(b));
- results.innerHTML='<div class="result-count">'+(matches.length?'Найдено во всех ветвях · '+matches.length:'Совпадений нет. Попробуй часть фамилии.')+'</div>'+
+ results.innerHTML='<div class="result-count">'+(matches.length?'Найдено в архиве · '+matches.length:'Совпадений нет. Попробуй часть фамилии.')+'</div>'+
  matches.map(({p})=>'<button type="button" data-result="'+p.id+'">'+esc(p.name)+'<small>'+[p.dates,p.kinship].filter(Boolean).map(esc).join(' · ')+'</small></button>').join('');
  results.scrollTop=0;results.hidden=false
 }
